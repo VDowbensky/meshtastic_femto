@@ -11,11 +11,12 @@ Implemented, testing in progress:
 
 - Basic radio related routines.
 - Decoding/encoding of basic packet types (broadcast only).
-- Porting to ASR6601 platform (Ra-08, E78 etc).
+
 Work in progress:
 
 - Channels management.
 - Decoding/encoding direct messages.
+- Porting to ASR6601 platform (Ra-08, E78 etc).
 
 Plan for the near future:
 

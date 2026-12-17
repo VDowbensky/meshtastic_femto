@@ -6,14 +6,19 @@ For filesystem, it is planned to use external SPI FLASH memory chip instead of i
 
 ## Project Status
 Work is close to starting point now.
+
 Implemented, testing in progress:
+
 - Basic radio related routines.
 - Decoding/encoding of basic packet types (broadcast only).
 - Porting to ASR6601 platform (Ra-08, E78 etc).
 Work in progress:
+
 - Channels management.
 - Decoding/encoding direct messages.
+
 Plan for the near future:
+
 - Routing logic.
 - Node database management.
 - Messages database management.

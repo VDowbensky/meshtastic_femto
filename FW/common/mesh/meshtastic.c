@@ -142,12 +142,13 @@ void decode_meshtastic_packet(void)
 
 void print_meshtastic_packet(void)
 {
-	if(crc_error) 
-	{
-		//crc_error = false;
-		printf("FERR: ");
-	}
-	else printf("RPCK: ");
+//	if(crc_error) 
+//	{
+//		//crc_error = false;
+//		printf("FERR: ");
+//	}
+//	else 
+	printf("RPCK: ");
 	printf("RSSI_PKT=%.1f,RSSI_SIGN=%.1f,SNR=%.1f\r\n",pktstatus.rssi_pkt,pktstatus.signal_rssi_pkt,pktstatus.snr_pkt);
 	printf("Destination ID: 0x%08X\r\n",rx_packet.to);
 	printf("Sender ID: 0x%08X\r\n",rx_packet.from);
@@ -308,8 +309,9 @@ void print_meshtastic_packet(void)
 	if(!menu_mode)
 	{
 		SSD1306_Clear(0);
-		if(crc_error) sprintf(strbuffer,"FERR:%.1f",pktstatus.snr_pkt);
-		else sprintf(strbuffer,"RPCK:%.1f",pktstatus.snr_pkt);
+		//if(crc_error) sprintf(strbuffer,"FERR:%.1f",pktstatus.snr_pkt);
+		//else 
+		sprintf(strbuffer,"RPCK:%.1f",pktstatus.snr_pkt);
 		GUI_ShowString(0,0,strbuffer,8,1);
 		sprintf(strbuffer,"RSSI:%.1f,%.1f",pktstatus.rssi_pkt,pktstatus.signal_rssi_pkt);
 		GUI_ShowString(0,8,strbuffer,8,1);
@@ -327,7 +329,7 @@ void print_meshtastic_packet(void)
 		GUI_ShowString(0,56,strbuffer,8,1);
 	}
 #endif
-	crc_error = false;
+	//crc_error = false;
 }
 
 

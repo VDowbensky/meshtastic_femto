@@ -12,6 +12,7 @@
 
 void radio_proc(void);
 void process_rx_packet(void);
+void flush_rx_buffer(void);
 void sendTextMessage(uint32_t dest_id,const char *message);
 void sendUserInfo(uint32_t dest_id);
 void sendPosition(uint32_t dest_id);

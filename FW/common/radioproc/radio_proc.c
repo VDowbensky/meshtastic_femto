@@ -63,7 +63,7 @@ void radio_proc(void)
 	//	radio_rx();
 	//	//SX126X_restart_agc();
 	//	radio_init();
-	//	printf("Restart RX.\r\n");
+	//	printf("Restart radio.\r\n");
 	//	led_off();
 	//}
 	}
@@ -71,12 +71,21 @@ void radio_proc(void)
 
 void process_rx_packet(void)
 {
-	radio_getpktstatus(&pktstatus);
-	//copy packet to buffer
-	radio_getpacket(radio_rxbuffer);
 	//process buffer
-	decode_meshtastic_packet();
-	print_meshtastic_packet();
+	if(crc_error) 
+	{
+		crc_error = false;
+		printcrcerror();
+		flush_rx_buffer();
+	}
+	else
+	{
+		radio_getpktstatus(&pktstatus);
+		//copy packet to buffer
+		radio_getpacket(radio_rxbuffer);
+		decode_meshtastic_packet();
+		print_meshtastic_packet();
+	}
 }
 
 
@@ -109,6 +118,11 @@ void sendPosition(uint32_t dest_id)
 	meshtastic_build_position_message(dest_id,&myPosition);
 	led_on();
 	radio_sendpacket();
+}
+
+void flush_rx_buffer(void)
+{
+	memset(radio_rxbuffer,0,sizeof(radio_rxbuffer));
 }
 
 

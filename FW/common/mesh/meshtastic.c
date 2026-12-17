@@ -2,7 +2,7 @@
 #include "menu.h"
 
 uint16_t meshtastic_buildTx(uint8_t channel_hash,uint32_t to,MeshPortNum_t portnum,const uint8_t *payload, uint16_t payload_len,bool want_ack,bool ok_to_mqtt,uint8_t *out,uint8_t tx_hop_limit);
-
+void meshtastic_decode_portnums(void);
 //extern meshtastic_pkt_t rxmessage;
 extern rxpacketstatus_t pktstatus;
 
@@ -56,7 +56,7 @@ MeshPosition_t myPosition =
 	.latitude_i = 490234583,
 	.longitude_i = 284813028,
 	.precision_bits = 10,
-	.time = 0,
+	.time = 1797509541,
 };
 
 MeshDeviceMetrics_t myDeviceMetrics = 
@@ -81,62 +81,83 @@ void decode_meshtastic_packet(void)
 	decrypted = false;
 	decoded = false;
 	//decrypt and decode payload here
-	//PKI decrypt first, then channel decrypt. If not decrypted - route 
-	decrypted = meshDecrypt(&CryptoKey,rx_packet.from,rx_packet.id,rx_packet.payload,rx_packet.payload_len);
-	if(decrypted)
+	//copy here payload to temp. storage!!!
+	uint8_t payload_buf[240];
+	memcpy(payload_buf,rx_packet.payload,rx_packet.payload_len);
+	//decoded = meshDecodeData(rx_packet.payload,rx_packet.payload_len,&MeshData);
+	decoded = meshDecodeData(payload_buf,rx_packet.payload_len,&MeshData);
+	if(decoded) 
 	{
-		decoded = meshDecodeData(rx_packet.payload,rx_packet.payload_len,&MeshData);
-		if(decoded)
+		meshtastic_decode_portnums();//try decode as unencrypted
+	}
+	else //try decrypt by channel key and decode again
+	{
+		//PKI decrypt first, then channel decrypt. If not decrypted - route 
+		//decrypted = meshDecrypt(&CryptoKey,rx_packet.from,rx_packet.id,rx_packet.payload,rx_packet.payload_len);
+		decrypted = meshDecrypt(&CryptoKey,rx_packet.from,rx_packet.id,payload_buf,rx_packet.payload_len);
+		if(decrypted)
 		{
-			decoded = true;
-			switch(MeshData.portnum)
-			{
-				case PORT_TEXT_MESSAGE:
-				{
-					meshDecodeTextMessage(MeshData.payload,MeshData.payload_len,&textmessage);
-					break;
-				}
-				case PORT_POSITION:
-				{
-					meshDecodePosition(MeshData.payload,MeshData.payload_len,&position); //???
-					break;
-				}
-				case PORT_NODEINFO:
-				{
-					meshDecodeUser(MeshData.payload,MeshData.payload_len,&userinfo); //???
-					break;
-				}
-				case PORT_ROUTING:
-				{
-					meshDecodeRouting(MeshData.payload,MeshData.payload_len,&meshrouting);
-					break;
-				}
-				case PORT_ADMIN:
-				{
-					break;
-				}
-				case PORT_WAYPOINT:
-				{
-					break;
-				}
-				case PORT_TELEMETRY:
-				{
-					meshDecodeTelemetry(MeshData.payload,MeshData.payload_len,&telemetry);
-					break;
-				}
-				case PORT_TRACEROUTE:
-				{
-					break;
-				}
-				case PORT_NEIGHBORINFO:
-				{
-					break;
-				}
-				case PORT_UNKNOWN:
-				default:
-				break;
-			}
+			//decoded = meshDecodeData(rx_packet.payload,rx_packet.payload_len,&MeshData);
+			decoded = meshDecodeData(payload_buf,rx_packet.payload_len,&MeshData);
+			if(decoded) meshtastic_decode_portnums();
 		}
+//		else
+//		{
+//			//restore payload buffer
+//			memcpy(payload_buf,rx_packet.payload,rx_packet.payload_len);
+//			//try other keys
+//		}
+	}
+}
+
+void meshtastic_decode_portnums(void)
+{
+	switch(MeshData.portnum)
+	{
+		case PORT_TEXT_MESSAGE:
+		{
+			meshDecodeTextMessage(MeshData.payload,MeshData.payload_len,&textmessage);
+			break;
+		}
+		case PORT_POSITION:
+		{
+			meshDecodePosition(MeshData.payload,MeshData.payload_len,&position); //???
+			break;
+		}
+		case PORT_NODEINFO:
+		{
+			meshDecodeUser(MeshData.payload,MeshData.payload_len,&userinfo); //???
+			break;
+		}
+		case PORT_ROUTING:
+		{
+			meshDecodeRouting(MeshData.payload,MeshData.payload_len,&meshrouting);
+			break;
+		}
+		case PORT_ADMIN:
+		{
+			break;
+		}
+		case PORT_WAYPOINT:
+		{
+			break;
+		}
+		case PORT_TELEMETRY:
+		{
+			meshDecodeTelemetry(MeshData.payload,MeshData.payload_len,&telemetry);
+			break;
+		}
+		case PORT_TRACEROUTE:
+		{
+			break;
+		}
+		case PORT_NEIGHBORINFO:
+		{
+			break;
+		}
+		case PORT_UNKNOWN:
+		default:
+		break;
 	}
 }
 
@@ -148,23 +169,17 @@ void print_meshtastic_packet(void)
 //		printf("FERR: ");
 //	}
 //	else 
-	printf("RPCK: ");
-	printf("RSSI_PKT=%.1f,RSSI_SIGN=%.1f,SNR=%.1f\r\n",pktstatus.rssi_pkt,pktstatus.signal_rssi_pkt,pktstatus.snr_pkt);
-	printf("Destination ID: 0x%08X\r\n",rx_packet.to);
-	printf("Sender ID: 0x%08X\r\n",rx_packet.from);
-	printf("Packet ID: 0x%08X\r\n",rx_packet.id);
+	printf("PKT:RSSI:%.1f,RSSI_SIGN:%.1f,SNR:%.1f\r\n",pktstatus.rssi_pkt,pktstatus.signal_rssi_pkt,pktstatus.snr_pkt);
+	printf("FROM:0x%08X,TO:0x%08X,ID:0x%08X\r\n",rx_packet.from,rx_packet.to,rx_packet.id);
 	//flags
-	printf("Hop start: %d\r\n",rx_packet.hop_start);
-	printf("Hop limit: %d\r\n",rx_packet.hop_limit);
-	printf("Channel hash: 0x%02X\r\n",rx_packet.channel_hash);
-	printf("Relay node: 0x%02X\r\n",rx_packet.relay_node);
-	printf("Want ack: ");
-	if(rx_packet.want_ack) printf("Yes\r\n");
-	else printf("No\r\n");
-	printf("MQTT: ");
-	if(rx_packet.via_mqtt) printf("Yes\r\n");
-	else printf("No\r\n");
-	printf("Payload: %d\r\n",rx_packet.payload_len);
+	printf("ST:%d,LIM:%d,CH:0x%02X,RN:0x%02X,",rx_packet.hop_start,rx_packet.hop_limit,rx_packet.channel_hash,rx_packet.relay_node);
+	printf("WACK:");
+	if(rx_packet.want_ack) printf("Y,");
+	else printf("N,");
+	printf("MQTT:");
+	if(rx_packet.via_mqtt) printf("Y,");
+	else printf("N,");
+	printf("PL:%d\r\n",rx_packet.payload_len);
 	if(decrypted)
 	{
 		printf("PORTNUM: %d\r\n",MeshData.portnum);
@@ -174,18 +189,18 @@ void print_meshtastic_packet(void)
 			switch(MeshData.portnum)
 			{
 				case PORT_TEXT_MESSAGE:
-				printf("%s",textmessage.buf);
+				printf("%s\r\n",textmessage.buf);
 				break;
 				
 				case PORT_POSITION:
 				{
-					printf("Lat:%f,Long:%f,Alt:%d\r\n",
+					printf("LAT:%f,LON:%f,ALT:%d\r\n",
 					position.latitude_i/10000000.0f,position.longitude_i/10000000.0f,position.altitude);
 					break;
 				}
 				case PORT_NODEINFO:
 				{
-					printf("%s,%s,%s,HW=%d,",userinfo.id,userinfo.long_name,userinfo.short_name,userinfo.hw_model);
+					printf("%s,%s,%s,HW:%d,",userinfo.id,userinfo.long_name,userinfo.short_name,userinfo.hw_model);
 					//role
 					switch(userinfo.role)
 					{
@@ -232,39 +247,30 @@ void print_meshtastic_packet(void)
 						printf("UNKNOWN");	
 						break;
 					}
-					printf("\r\n");
-					printf("MAC ADDR: ");
+					printf(",MACADDR:");
 					if(userinfo.has_macaddr)
 					{
 						for(uint8_t i = 0; i < 6; i++) printf("%02X",userinfo.macaddr[i]);
 					}
 					else printf("NONE");
-					printf("\r\n");
-					printf("PUB_KEY: %d,",userinfo.public_key_len);
+					printf("\r\nPUB_KEY:%d,",userinfo.public_key_len);
 					if(userinfo.public_key_len > 0)
 					{
 						for(uint8_t i = 0; i < userinfo.public_key_len; i++) printf("%02X",userinfo.public_key[i]);
 					}
 					else printf("NONE");
-					printf("\r\n");
-					if(userinfo.is_licensed) printf("Licensed: Yes, ");
-					else printf("Licensed: No, ");
-					if(userinfo.is_unmessagable) printf("Unmessageable: Yes\r\n");
-					else printf("Unmessageable: No\r\n");
-	//				printf("Role: ");
-	//				switch(userinfo.role)
-	//				{
-	//					case 
-	//				}
-		//uint8_t  public_key[32]; //                        (bytes, field 8)
-		//uint8_t  public_key_len;
+					printf(",\r\n");
+					if(userinfo.is_licensed) printf("LIC:Y,");
+					else printf("LIC:N,");
+					if(userinfo.is_unmessagable) printf("UNMSG:Y\r\n");
+					else printf("UNMSG:N\r\n");
 					break;
 				}
 				case PORT_TELEMETRY:
 				{
 					uint32_t days,hours,mins,secs;
 					uint32_t tmp;
-					printf("Batt=%d%%,V=%.2f,ChUtil=%.2f,AirUtil=%.2f\r\n",telemetry.device_metrics.battery_level,telemetry.device_metrics.voltage,telemetry.device_metrics.channel_utilization,
+					printf("BATT:%d%%,V:%.2f,ChUt:%.2f,AirUt%.2f\r\n",telemetry.device_metrics.battery_level,telemetry.device_metrics.voltage,telemetry.device_metrics.channel_utilization,
 								telemetry.device_metrics.air_util_tx);
 					days = telemetry.device_metrics.uptime_seconds / 86400;
 					tmp = telemetry.device_metrics.uptime_seconds % 86400;
@@ -272,14 +278,14 @@ void print_meshtastic_packet(void)
 					tmp = tmp % 3600;
 					mins = tmp / 60;
 					secs = tmp % 60;
-					printf("Uptime:%dd %dh %dm %ds\r\n",days,hours,mins,secs);
+					printf("Uptime:%d:%d:%d:%d\r\n",days,hours,mins,secs);
 					break;
 				}
 					
 				case PORT_ROUTING:
 				{
-					if(meshrouting.has_error) printf("Routing: ERROR %d\r\n",meshrouting.error);
-					else printf("Routing: OK\r\n");
+					if(meshrouting.has_error) printf("ROUTE:ERROR %d\r\n",meshrouting.error);
+					else printf("ROUTE:OK\r\n");
 					break;
 				}
 
@@ -301,7 +307,7 @@ void print_meshtastic_packet(void)
 	}
 	else
 	{
-		printf("DECRYPTED: NO\r\n");
+		printf("DECRYPTED:NO\r\n");
 		for(uint8_t i = 0; i < rx_packet.payload_len; i++) printf("0x%02X,",rx_packet.payload[i]);
 		printf("\r\n");
 	}
@@ -311,21 +317,21 @@ void print_meshtastic_packet(void)
 		SSD1306_Clear(0);
 		//if(crc_error) sprintf(strbuffer,"FERR:%.1f",pktstatus.snr_pkt);
 		//else 
-		sprintf(strbuffer,"RPCK:%.1f",pktstatus.snr_pkt);
+		sprintf(strbuffer,"PKT:%.1f",pktstatus.snr_pkt);
 		GUI_ShowString(0,0,strbuffer,8,1);
 		sprintf(strbuffer,"RSSI:%.1f,%.1f",pktstatus.rssi_pkt,pktstatus.signal_rssi_pkt);
 		GUI_ShowString(0,8,strbuffer,8,1);
-		sprintf(strbuffer,"SEND:0x%08X",rx_packet.from);
+		sprintf(strbuffer,"FROM:0x%08X",rx_packet.from);
 		GUI_ShowString(0,16,strbuffer,8,1);
-		sprintf(strbuffer,"DEST:0x%08X",rx_packet.to);
+		sprintf(strbuffer,"TO:0x%08X",rx_packet.to);
 		GUI_ShowString(0,24,strbuffer,8,1);
 		sprintf(strbuffer,"PKT:0x%08X",rx_packet.id);
 		GUI_ShowString(0,32,strbuffer,8,1);
 		sprintf(strbuffer,"S:%d,L:%d,H:0x%02X,R:0x%02X",rx_packet.hop_start,rx_packet.hop_limit,rx_packet.channel_hash,rx_packet.relay_node);
 		GUI_ShowString(0,40,strbuffer,8,1);
-		sprintf(strbuffer,"WantAck:%d,MQTT:%d",rx_packet.want_ack,rx_packet.via_mqtt);
+		sprintf(strbuffer,"WACK:%d,MQTT:%d",rx_packet.want_ack,rx_packet.via_mqtt);
 		GUI_ShowString(0,48,strbuffer,8,1);
-		sprintf(strbuffer,"Payload: %d",rx_packet.payload_len);
+		sprintf(strbuffer,"PL: %d",rx_packet.payload_len);
 		GUI_ShowString(0,56,strbuffer,8,1);
 	}
 #endif

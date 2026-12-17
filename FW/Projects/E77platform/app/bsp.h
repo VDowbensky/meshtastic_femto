@@ -17,6 +17,7 @@
 #include "stm32wlxx_ll_utils.h"
 #include "stm32wlxx_ll_i2c.h"
 #include "stm32wlxx_ll_rng.h"
+#include "stm32wlxx_ll_rtc.h"
 #include "retarget.h"
 #include "delay.h"
 #include "subghz.h"
@@ -26,6 +27,9 @@
 #define HW_VERSION    1
 #define FW_VERSION		0
 #define FW_REVISION		3
+
+#define RTC_ASYNCH_PREDIV	((uint32_t)0x7F)
+#define RTC_SYNCH_PREDIV	((uint32_t)0x00FF)
 
 #define OLED_ENABLED	1
 
@@ -130,6 +134,8 @@ void scankey(void);
 extern volatile bool RxRestartFlag;
 extern volatile uint8_t Key;
 
-
+extern volatile uint32_t msec;
+extern volatile uint32_t timestamp;
+extern volatile uint8_t hour,min,sec;
 
 #endif

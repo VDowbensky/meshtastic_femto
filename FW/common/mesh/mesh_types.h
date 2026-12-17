@@ -81,16 +81,40 @@ typedef enum
 
 typedef enum
 {
-  PORT_UNKNOWN          = 0,
-  PORT_TEXT_MESSAGE      = 1,
-  PORT_POSITION          = 3,
-  PORT_NODEINFO          = 4,
-  PORT_ROUTING           = 5,
-  PORT_ADMIN             = 6,
-  PORT_WAYPOINT          = 8,
-  PORT_TELEMETRY         = 67,
-  PORT_TRACEROUTE        = 70,
-  PORT_NEIGHBORINFO      = 71,
+  PORT_UNKNOWN          				= 0,
+  PORT_TEXT_MESSAGE      				= 1,
+	PORT_REMOTE_HARDWARE					= 2,	
+  PORT_POSITION          				= 3,
+  PORT_NODEINFO          				= 4,
+  PORT_ROUTING           				= 5,
+  PORT_ADMIN             				= 6,
+	PORT_TEXT_MESSAGE_COMPRESSED	= 7,
+  PORT_WAYPOINT          				= 8,
+	PORT_AUDIO										= 9,
+	PORT_DETECTION_SENSOR					= 10,
+	PORT_REPLY										= 32,
+	PORT_IP_TUNNEL								= 33,
+	PORT_PAXCOUNTER								= 34,
+	// Provides a hardware serial interface to send and receive from the Meshtastic network.
+	// Connect to the RX/TX pins of a device with 38400 8N1. Packets received from the Meshtastic
+	// network is forwarded to the RX pin while sending a packet to TX will go out to the Mesh network.
+	// Maximum packet size of 240 bytes.
+	// Module is disabled by default can be turned on by setting SERIAL_MODULE_ENABLED = 1 in SerialPlugh.cpp.
+	// ENCODING: binary undefined
+	PORT_SERIAL 									= 64,
+	PORT_STORE_FORWARD						= 65,
+	PORT_RANGE_TEST								= 66,
+  PORT_TELEMETRY         				= 67,
+	PORT_ZPS 											= 68,
+	PORT_SIMULATOR								= 69,
+  PORT_TRACEROUTE        				= 70,
+  PORT_NEIGHBORINFO      				= 71,
+	PORT_ATAK_PLUGIN							= 72,
+	PORT_MAP_REPORT								= 73,
+	PORT_POWERSTRESS							= 74,
+	PORT_PRIVATE									= 256,
+	PORT_ATAK_FORWARDER 					= 257,
+	PORT_MAX											= 511,
 }MeshPortNum_t;
 
 // --- Meshtastic Data Envelope --------------------------------------------------

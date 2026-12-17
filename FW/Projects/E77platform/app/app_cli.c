@@ -53,6 +53,9 @@ void cli_senduserinfo(int argc, char **argv);
 void cli_sendposition(int argc, char **argv);
 void cli_sendtelemetrics(int argc, char **argv);
 
+void cli_gettime(int argc, char **argv);
+void cli_settime(int argc, char **argv);
+
 CommandEntry_t commands[] =
   {
     //general
@@ -92,7 +95,10 @@ CommandEntry_t commands[] =
 		COMMAND_ENTRY("SEND_TEXT", "wb", cli_sendtext, ""),
 		COMMAND_ENTRY("SEND_USER", "w", cli_senduserinfo, ""),
 		COMMAND_ENTRY("SEND_POS", "w", cli_sendposition, ""),
-		COMMAND_ENTRY("SEND_TM", "", cli_sendtelemetrics, ""),
+		COMMAND_ENTRY("SEND_TM", "",cli_sendtelemetrics, ""),
+		
+		COMMAND_ENTRY("GET_TIME", "",cli_gettime, ""),
+		COMMAND_ENTRY("SET_TIME", "www",cli_settime, ""),
 
 		COMMAND_ENTRY(NULL, NULL, NULL, NULL)
   };
@@ -147,14 +153,14 @@ void cli_getver(int argc, char **argv)
 
 void cli_getdevid(int argc, char **argv)
 {
-  printf("GET_DEVID: %d\r\n", radioconfig.id);
+  printf("GET_DEVID: 0x%08X\r\n", radioconfig.id);
 }
 
 void cli_setdevid(int argc, char **argv)
 {
   radioconfig.id = ciGetUnsigned(argv[1]);
   writeconfig();
-  printf("SET_DEVID: %d\r\n", radioconfig.id);
+  printf("SET_DEVID: 0x%08X\r\n", radioconfig.id);
 }
 
 void cli_getfreq(int argc, char **argv)
@@ -574,5 +580,25 @@ void cli_sendtelemetrics(int argc, char **argv)
 	printf("SEND_TM: TODO\r\n");
 }
 
+void cli_gettime(int argc, char **argv)
+{
+	printf("GET_TIME: %02d:%02d:%02d\r\n",hour,min,sec);
+}
 
+void cli_settime(int argc, char **argv)
+{
+	uint8_t h,m,s;
+	h = ciGetUnsigned(argv[1]);
+	m = ciGetUnsigned(argv[2]);
+	s = ciGetUnsigned(argv[3]);
+	if(h > 23) h = 0;
+	if(m > 59) m = 0;
+	if(s > 59) s = 0;
+	__disable_irq();
+	hour = h;
+	min = m;
+	sec = s;
+	__enable_irq();
+	printf("GET_TIME: %02d:%02d:%02d\r\n",hour,min,sec);
+}
 

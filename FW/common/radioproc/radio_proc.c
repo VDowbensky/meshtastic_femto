@@ -51,9 +51,9 @@ void radio_proc(void)
 		{
 			header_error = false;
 			led_on();
-			//SX126X_restart_agc();
-			radio_rx();
 			printf("Header error.\r\n");
+			//radio_init();
+			//radio_rx();
 			led_off();
 		}
 	//if(RxRestartFlag)

@@ -278,7 +278,7 @@ void print_meshtastic_packet(void)
 					tmp = tmp % 3600;
 					mins = tmp / 60;
 					secs = tmp % 60;
-					printf("Uptime:%d:%d:%d:%d\r\n",days,hours,mins,secs);
+					printf("UPTIME:%d:%02d:%02d:%02d\r\n",days,hours,mins,secs);
 					break;
 				}
 					

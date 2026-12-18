@@ -43,7 +43,6 @@ void radio_proc(void)
 		{
 			packet_sent = false;
 			txpacketnumber++;
-			txpacketnumber ^= 0xbeefcafe;
 			led_off();
 			radio_rx();
 		}
@@ -51,9 +50,8 @@ void radio_proc(void)
 		{
 			header_error = false;
 			led_on();
-			printf("Header error.\r\n");
+			printf("HERR\r\n");
 			//radio_init();
-			//radio_rx();
 			led_off();
 		}
 	//if(RxRestartFlag)

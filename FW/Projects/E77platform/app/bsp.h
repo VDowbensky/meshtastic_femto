@@ -28,9 +28,6 @@
 #define FW_VERSION		0
 #define FW_REVISION		3
 
-#define RTC_ASYNCH_PREDIV	((uint32_t)0x7F)
-#define RTC_SYNCH_PREDIV	((uint32_t)0x00FF)
-
 #define OLED_ENABLED	1
 
 #define WORK_UART  		2
@@ -135,7 +132,5 @@ extern volatile bool RxRestartFlag;
 extern volatile uint8_t Key;
 
 extern volatile uint32_t msec;
-extern volatile uint32_t timestamp;
-extern volatile uint8_t hour,min,sec;
 
 #endif

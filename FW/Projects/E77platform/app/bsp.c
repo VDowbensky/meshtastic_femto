@@ -10,24 +10,13 @@
 #include "flash.h"
 #include "stm32wlxx_it.h"
 #include "encoder.h"
-
-//void rtc_init(void);
-volatile uint32_t msec;
-volatile uint32_t timestamp;
-volatile uint8_t hour,min,sec;
-//void TIM2_Encoder_Init(void);
-//void Encoder_Periodic_1ms_Check(void);
-
-//volatile Encoder_Direction_t global_encoder_dir = ENCODER_NO_MOVING;
-//static int32_t last_counter_val = 0;
-//volatile uint32_t encoder_debounce_ticks = 0;
-//volatile uint32_t encoder_idle_ticks = 0;
+#include "rtc.h"
 
 volatile uint16_t enc_cnt = ENC_COUNT;
 volatile uint8_t Key = K_NONE;
 volatile int16_t key_cnt = 0;
 volatile bool keypress = false;
-
+volatile uint32_t msec;
 volatile bool RxRestartFlag = false;
 volatile uint32_t rxtestartcounter = RX_RESTART_INTERVAL;
 
@@ -66,78 +55,13 @@ void init_power_clk(void)
 void init_peripherals(void)
 {
 	mygpio_init();
-	//rtc_init();
+	rtc_init();
 	//myadc_init();
 	RETARGET_SerialInit();
 	Encoder_Init();
 	rng_init();
 	//ustimer_init();
 }
-
-//void rtc_init(void)
-//{
-//  LL_RTC_InitTypeDef RTC_InitStruct = {0};
-//  LL_RTC_TimeTypeDef RTC_TimeStruct = {0};
-//  LL_RTC_DateTypeDef RTC_DateStruct = {0};
-//	
-//	LL_RCC_SetRTCClockSource(LL_RCC_RTC_CLKSOURCE_LSI);
-//	LL_RCC_EnableRTC();
-//  LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_RTCAPB);
-//  /* RTC interrupt Init */
-//  NVIC_SetPriority(TAMP_STAMP_LSECSS_SSRU_IRQn, 0x0F);
-//  NVIC_EnableIRQ(TAMP_STAMP_LSECSS_SSRU_IRQn);
-//  /*Disable RTC registers write protection */
-//  LL_RTC_DisableWriteProtection(RTC);
-//  /* Configure the Time Stamp peripheral */
-//  /* Set RTC TimeStamp event generation */
-//  LL_RTC_TS_SetActiveEdge(RTC, LL_RTC_TIMESTAMP_EDGE_RISING);
-//  LL_RTC_TS_Enable(RTC);
-//  /* Enable IT timestamp */
-//  LL_RTC_EnableIT_TS(RTC);
-//  /* RTC timestamp Interrupt Configuration: EXTI configuration */
-//  LL_EXTI_EnableIT_0_31(LL_EXTI_LINE_13);
-//  LL_EXTI_EnableRisingTrig_0_31(LL_EXTI_LINE_13);
-//  /** Initialize RTC and set the Time and Date
-//  */
-//  RTC_InitStruct.HourFormat = LL_RTC_HOURFORMAT_24HOUR;
-//  RTC_InitStruct.AsynchPrescaler = RTC_ASYNCH_PREDIV;
-//  RTC_InitStruct.SynchPrescaler = RTC_SYNCH_PREDIV;
-//  LL_RTC_Init(RTC, &RTC_InitStruct);
-//  LL_RTC_SetBinaryMode(RTC, LL_RTC_BINARY_NONE);
-//  /** Initialize RTC and set the Time and Date
-//  */
-//  RTC_TimeStruct.Hours = 0x11;
-//  RTC_TimeStruct.Minutes = 0x59;
-//  RTC_TimeStruct.Seconds = 0x55;
-//  LL_RTC_TIME_Init(RTC, LL_RTC_FORMAT_BCD, &RTC_TimeStruct);
-//  RTC_DateStruct.WeekDay = LL_RTC_WEEKDAY_TUESDAY;
-//  RTC_DateStruct.Month = LL_RTC_MONTH_MAY;
-//  RTC_DateStruct.Day = 0x26;
-//  RTC_DateStruct.Year = 0x20;
-//  LL_RTC_DATE_Init(RTC, LL_RTC_FORMAT_BCD, &RTC_DateStruct);
-//  /* Enable RTC registers write protection */
-//  LL_RTC_EnableWriteProtection(RTC);
-//}
-
-//void TAMP_STAMP_LSECSS_SSRU_IRQHandler(void)
-//{
-//  /* Get the TimeStamp interrupt source enable status */
-//  if (LL_RTC_IsEnabledIT_TS(RTC) != 0)
-//  {
-//    /* Get the pending status of the TIMESTAMP Interrupt */
-//    if (LL_RTC_IsActiveFlag_TS(RTC) != 0)
-//    {
-//      /* TIMESTAMP callback */
-//			hour = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_TS_GetHour(RTC));
-//      min = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_TS_GetMinute(RTC));
-//      sec = __LL_RTC_CONVERT_BCD2BIN(LL_RTC_TS_GetSecond(RTC));
-//			/* Clear the TIMESTAMP interrupt pending bit */
-//      LL_RTC_ClearFlag_TS(RTC);
-//    }
-//  }
-//  /* Clear the EXTI's Flag for RTC TimeStamp and Tamper */
-//  LL_EXTI_ClearFlag_0_31(LL_EXTI_LINE_13);
-//}
 
 void init_radio_specific(void)
 {
@@ -172,22 +96,21 @@ void timing_irq_process(void)
 {
 	//timestamp
 	msec++;
-	if(msec % 1000 == 0)
-	{
-		timestamp++;
-		sec++;
-		if(sec == 60)
-		{
-			sec = 0;
-			min++;
-			if(min == 60)
-			{
-				hour++;
-				if(hour == 24) hour = 0;
-			}
-		}
-	}
-	
+//	if(msec % 1000 == 0)
+//	{
+//		timestamp++;
+//		sec++;
+//		if(sec == 60)
+//		{
+//			sec = 0;
+//			min++;
+//			if(min == 60)
+//			{
+//				hour++;
+//				if(hour == 24) hour = 0;
+//			}
+//		}
+//	}
 	rxtestartcounter--;
 	if(rxtestartcounter == 0) 
 	{

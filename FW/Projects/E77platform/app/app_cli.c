@@ -4,6 +4,7 @@
 #include "radio_proc.h"
 #include "adc.h"
 #include "flash.h"
+#include "rtc.h"
 
 CommandState_t state;
 char ciBuffer[256];

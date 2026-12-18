@@ -434,6 +434,11 @@
               <FileType>1</FileType>
               <FilePath>..\periph\rng.c</FilePath>
             </File>
+            <File>
+              <FileName>rtc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\periph\rtc.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>

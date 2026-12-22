@@ -1,780 +1,641 @@
 #include "menu.h"
+#include "gui.h"
+//#include "beeper.h"
+#include "flash.h"
 #include "app_cli.h"
 
-//volatile uint8_t menu_level = 0;
+#define BLANK_STRING_16		("                ")
 
-void display_main_menu(void);
+void Generic_Write(const char* Text);
+void cls(void);
+void clear_line16(uint8_t pos);
 
-void sniffer_settings(void);
-void display_sniffer_menu(void);
-void freq_settings(void);
-void bw_settings(void);
-void sf_settings(void);
-void cr_settings(void);
-void ldro_settings(void);
-void sync_settings(void);
-void pkt_fmt_settings(void);
-
-void scanner_settings(void);
-void display_scanner_menu(void);
-void scan_start_settings(void);
-void scan_stop__settings(void);
-void scan_step_settings(void);
-void scan_time_settings(void);
-void scan_rssi_settings(void);
-
-void jammer_settings(void);
-void display_jammer_menu(void);
-void jam_start_settings(void);
-void jam_stop__settings(void);
-void jam_step_settings(void);
-void jam_time_settings(void);
-void jam_mod_settings(void);
-
-void add_settings(void);
-void display_add_menu(void);
-void add_own_id_settings(void);
-void add_pair_id_settings(void);
-void add_pkt_cnt_settings(void);
-void add_interval_settings(void);
-void add_power_settings(void);
-
-char key;
-bool menu_mode = false;
-
-void display_main_screen(void)
-{
-	SSD1306_Clear(0);
-	display_status();
-	sprintf(strbuffer,"Chip:%d",radioconfig.chip);
-	GUI_ShowString(0,8,strbuffer,8,1);
-	sprintf(strbuffer,"Freq:%d",radioconfig.freq/1000);
-	GUI_ShowString(0,16,strbuffer,8,1);
-	GUI_ShowString(0,24,"A - Send one packet",8,1);
-	GUI_ShowString(0,32,"B - Send burst",8,1);
-	GUI_ShowString(0,40,"C - RX scan",8,1);
-	GUI_ShowString(0,48,"D - TX sweep",8,1);
-	GUI_ShowString(0,56,"# - Settings",8,1);
-}
+void menu_display(Menu_Item_t* menu,uint8_t mode);
+void menu_exit(void);
 
 void menu_proc(void)
 {
-	display_main_menu();
-	while(1)
+	uint8_t key_tmp;
+	//create menu
+	menu_init();
+	while(menu_mode)
 	{
-		key = Keypad_GetKey();
-		if(key == '*') 
+		if (Key != K_NONE)
 		{
-			display_main_screen();
-			writeconfig();
-			break;
-		}
-		if(key == '#') 
-		{
-			display_main_screen();
-			break;
-		}
-		switch(key)
-		{
-			//sniffer parameters settinga
-			case '1':
-			sniffer_settings();
-			break;
-		
-			case '2':
-			scanner_settings();
-			break;
-		
-			case '3':
-			jammer_settings();
-			break;
-		
-			case '4':
-			add_settings();
-			break;
+			key_tmp = Key;
+			Key = K_NONE;
+			switch(key_tmp)
+			{
+				case K_DOWN:
+				if(CurrentMenuItem->Previous != &NULL_MENU)
+				{
+					//beep(3000,50);
+					menu_display(CurrentMenuItem,1);
+					Menu_Navigate(MENU_PREVIOUS);
+				}
+				break;
 			
-			default:
-			break;
-		}
+				case K_UP:
+				if(CurrentMenuItem->Next != &NULL_MENU)
+				{				
+					//beep(3000,50);
+					menu_display(CurrentMenuItem,1);
+					Menu_Navigate(MENU_NEXT);
+				}
+				break;
+			
+				case K_ENTER:
+				//beep(3000,100);
+				Menu_EnterCurrentItem();
+				break;
+			
+				default:
+				break;
+			}
+		} 
+		cli_proc();
 	}
+}
+
+// Menus function
+void display_main_menu(void);
+void send_packet(void);
+void menu_pkt(void);
+void settings_enter(void);
+
+bool menu_mode = false;
+uint8_t temp_key = K_NONE;
+	
+// Menus  Name 							| Next 							| Prev 									| Parent 						| Child 				| SelectFunction | EnterFunction 						| Text
+MENU_ITEM(m_sendpacket,		 	m_settings,			 		NULL_MENU,							NULL_MENU, 					NULL_MENU,			NULL,							send_packet,						"\1 Send 1 packet  ");
+MENU_ITEM(m_settings,		 		m_exit,							m_sendpacket,						NULL_MENU, 					m_pktsettings,	NULL, 						settings_enter,					"\2 Settings       ");
+MENU_ITEM(m_exit,				 		NULL_MENU,					m_settings,  						NULL_MENU, 					NULL_MENU, 			NULL, 						menu_pkt, 							"\3 Return to pkt mode");
+
+void menu_init(void)
+{
+	Menu_SetGenericWriteCallback(Generic_Write);
+	display_main_menu();
+	Menu_Navigate(&m_sendpacket);
+	menu_mode = true;
 }
 
 void display_main_menu(void)
 {
-	SSD1306_Clear(0);
-	GUI_ShowString(0,0,"1 Sniff settings",8,1);
-	GUI_ShowString(0,8,"2 Scan settings",8,1);
-	GUI_ShowString(0,16,"3 Jam settings",8,1);
-	GUI_ShowString(0,24,"4 Test settings",8,1);
-	GUI_ShowString(0,32,"* Save and exit",8,1);
-	GUI_ShowString(0,40,"# Exit without saving",8,1);
+	cls();
+	menu_display(&m_sendpacket,0);
+	menu_display(&m_settings,1);
+	menu_display(&m_exit,1);
 }
 
-void display_sniffer_menu(void)
+void menu_exit(void)
 {
-	SSD1306_Clear(0);
-	GUI_ShowString(0,0,"1 Frequency",8,1);
-	GUI_ShowString(0,8,"2 BW",8,1);
-	GUI_ShowString(0,16,"3 CR",8,1);
-	GUI_ShowString(0,24,"4 SF",8,1);
-	GUI_ShowString(0,32,"5 LDRO",8,1);
-	GUI_ShowString(0,40,"6 Packet format",8,1);
-	GUI_ShowString(0,48,"7 Sync Word",8,1);
+	//cls();
+	menu_mode = false;
 }
 
-void sniffer_settings(void)
+//send one packet
+void send_packet(void)
 {
-	display_sniffer_menu();
+	//send packet and return
+	cls();
+	GUI_ShowString(0,0,"SEND 1 PACKET   ",16,1);
+	tx_request = true;
+	menu_exit();
+}
+
+void menu_pkt(void)
+{
+	led_off();
+	workmode = WORK_MODE_PACKET;
+	cls();
+	GUI_ShowString(0,0,"PACKET MODE     ",16,1);
+	menu_exit();
+}
+
+//Settings
+void settings_enter(void);
+void display_settings(void);
+void settings_pkt(void);
+void settings_other(void);
+void settings_save(void);
+void save_and_reset(void);
+void settings_exit(void);
+// Menus  Name 							| Next 							| Prev 									| Parent 						| Child 				| SelectFunction | EnterFunction 						| Text
+MENU_ITEM(m_pktsettings,	 	m_othersettings,		NULL_MENU,							NULL_MENU,					m_pktfreq,			NULL,							settings_pkt,						"\1 Packet settings");
+MENU_ITEM(m_othersettings, 	m_save_settings,		m_pktsettings,					NULL_MENU,					m_own_id,				NULL,							settings_other,					"\2 Other settings ");
+MENU_ITEM(m_save_settings,	m_save_reset,				m_othersettings,				m_sendpacket,				NULL_MENU, 			NULL, 						settings_save,					"\3 Save settings  ");
+MENU_ITEM(m_save_reset,			m_exit_settings,		m_save_settings,				NULL_MENU,					NULL_MENU, 			NULL, 						save_and_reset,					"\4 Save and reset");
+MENU_ITEM(m_exit_settings,	NULL_MENU,					m_save_reset,						m_sendpacket,				NULL_MENU, 			NULL, 						settings_exit,					"\5 Exit w/o saving");
+
+void settings_enter(void)
+{
+	Menu_Navigate(MENU_CHILD);
+	display_settings();
+}
+
+void display_settings(void)
+{
+	cls();
+	menu_display(&m_pktsettings,0);
+	menu_display(&m_othersettings,1);
+	menu_display(&m_save_settings,1);
+	menu_display(&m_save_reset,1);
+	menu_display(&m_exit_settings,1);
+}
+
+//Packet settings
+//Frequency, BW,SF,LDRO,pkt.format,sync... Add CRC!!!
+void display_pkt_settings(void);
+void pkt_freq_set(void);
+void pkt_bw_set(void);
+void pkt_sf_set(void);
+void pkt_cr_set(void);
+void pkt_ldro_set(void);
+void pkt_sync_set(void);
+void pkt_exit(void);
+
+void display_pkt_freq(uint32_t freq);
+void display_pkt_bw(uint32_t bw);
+void display_pkt_sf(uint8_t sf);
+void display_pkt_cr(uint8_t cr);
+void display_pkt_ldro(uint8_t ldro);
+void display_pkt_sync(uint8_t sync);
+
+// Menus  Name 							| Next 							| Prev 									| Parent 						| Child 				| SelectFunction | EnterFunction 						| Text
+MENU_ITEM(m_pktfreq,	 			m_pktbw,						NULL_MENU,							m_pktfreq,					NULL_MENU,			NULL,							pkt_freq_set,						"\1 Frequency");
+MENU_ITEM(m_pktbw,				 	m_pktsf,			 			m_pktfreq,							m_pktfreq,					NULL_MENU,			NULL,							pkt_bw_set,							"\2 BW");
+MENU_ITEM(m_pktsf,	 				m_pktcr,						m_pktbw,								m_pktfreq,					NULL_MENU,			NULL,							pkt_sf_set,		 					"\3 SF");
+MENU_ITEM(m_pktcr,	 				m_pktldro,					m_pktsf,								m_pktfreq,					NULL_MENU,			NULL,							pkt_cr_set,		 					"\4 CR");
+MENU_ITEM(m_pktldro, 				m_pktsync,					m_pktcr,								m_pktfreq,					NULL_MENU,			NULL,							pkt_ldro_set,						"\5 LDRO ");
+MENU_ITEM(m_pktsync,				m_pktexit,					m_pktldro,	 						m_pktfreq,					NULL_MENU, 			NULL, 						pkt_sync_set,						"\6 Sync word       ");
+MENU_ITEM(m_pktexit,				NULL_MENU,					m_pktsync,							m_pktsettings,			NULL_MENU, 			NULL, 						pkt_exit,								"\7 Exit            ");
+
+void settings_pkt(void)
+{
+	Menu_Navigate(MENU_CHILD);
+	display_pkt_settings();
+}
+
+void display_pkt_settings(void)
+{
+	cls();
+	menu_display(&m_pktfreq,0);
+	menu_display(&m_pktbw,1);
+	menu_display(&m_pktsf,1);
+	menu_display(&m_pktcr,1);
+	menu_display(&m_pktldro,1);
+	menu_display(&m_pktsync,1);
+	menu_display(&m_pktexit,1);
+}
+
+void pkt_freq_set(void)
+{
+	uint32_t freq = radioconfig.freq/1000;
+	cls();
+	display_pkt_freq(freq);
 	while(1)
 	{
-		key = Keypad_GetKey();
-		if(key == '#') 
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
 		{
-			display_main_menu();
-			break;
+			freq += 25; //temporary
+			display_pkt_freq(freq);
 		}
-		switch(key)
+		else if(temp_key == K_DOWN)
 		{
-			case '1':
-			freq_settings();
-			break;
-			
-			case '2':
-			bw_settings();
-			break;
-			
-			case '3':
-			sf_settings();
-			break;
-			
-			case '4':
-			cr_settings();
-			break;
-			
-			case '5':
-			ldro_settings();
-			break;
-			
-			case '6':
-			pkt_fmt_settings();
-			break;
-			
-			case '7':
-			sync_settings();
-			break;
-			
-			default:
-			break;
+			freq -= 25;
+			display_pkt_freq(freq);
 		}
+		else if(temp_key == K_ENTER) break;
 	}
+	radioconfig.freq = freq * 1000;
+	Menu_Navigate(MENU_PARENT);
+	display_pkt_settings();
 }
 
-void freq_settings(void)
+void display_pkt_freq(uint32_t freq)
 {
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Frequency",16,1);
-	NumberInput_Start(radioconfig.freq / 1000);
+	clear_line16(32);
+	sprintf(strbuffer,"FREQ:%dkHz",freq);
+	GUI_ShowString(0,32,strbuffer,16,1);
+}
+
+void pkt_bw_set(void)
+{
+	int8_t bw_index;
+	uint16_t bw_val[10]= {7,10,15,20,31,41,62,125,250,500};
+	uint32_t bw_khz = radioconfig.bw;
+	if(bw_khz <= 8) bw_index = 0;
+	else if(bw_khz <= 11) bw_index = 1;
+	else if(bw_khz <= 16) bw_index = 2;
+	else if(bw_khz <= 21) bw_index = 3;
+	else if(bw_khz <= 32) bw_index = 4;
+	else if(bw_khz <= 42) bw_index = 5;
+	else if(bw_khz <= 63) bw_index = 6;
+	else if(bw_khz <= 125) bw_index = 7;
+	else if(bw_khz <= 250) bw_index = 8;
+	else bw_index = 9;
+	cls();
+	display_pkt_bw(bw_khz);
 	while(1)
 	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,30000,3000000);
-	radioconfig.freq = value * 1000;
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void bw_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"BW",16,1);
-	NumberInput_Start(radioconfig.bw);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,7,1600);
-	radioconfig.bw = value;
-	radio_setmodparams(radioconfig.bw,radioconfig.sf,radioconfig.cr,radioconfig.ldropt);
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void sf_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"SF",16,1);
-	NumberInput_Start(radioconfig.sf);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,5,12);
-	radioconfig.sf = value;
-	radio_setmodparams(radioconfig.bw,radioconfig.sf,radioconfig.cr,radioconfig.ldropt);
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void cr_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"CR",16,1);
-	NumberInput_Start(radioconfig.cr);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,0,4);
-	radioconfig.cr = value;
-	radio_setmodparams(radioconfig.bw,radioconfig.sf,radioconfig.cr,radioconfig.ldropt);
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void ldro_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"LDRO",16,1);
-	NumberInput_Start(radioconfig.ldropt);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,0,1);
-	radioconfig.ldropt = value;
-	//uint16_t bw_khz,uint8_t sf,uint8_t cr,uint8_t ldropt)
-	radio_setmodparams(radioconfig.bw,radioconfig.sf,radioconfig.cr,radioconfig.ldropt);
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void sync_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"SYNC WORD",16,1);
-	NumberInput_Start(radioconfig.sync);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,0,255); //to be changed
-	radioconfig.sync = value;
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void pkt_fmt_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"PACKET FORMAT",16,1);
-	NumberInput_Start(radioconfig.pktformat);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,0,3); //to be changed
-	radioconfig.pktformat = value;
-	//writeconfig();
-	display_sniffer_menu();
-}
-
-void display_scanner_menu(void)
-{
-	SSD1306_Clear(0);
-	GUI_ShowString(0,0,"1 Start frequency",8,1);
-	GUI_ShowString(0,8,"2 Stop frequency",8,1);
-	GUI_ShowString(0,16,"3 Frequency step",8,1);
-	GUI_ShowString(0,24,"4 Scan time",8,1);
-	GUI_ShowString(0,32,"5 RSSI threshold",8,1);
-}
-
-
-void scanner_settings(void)
-{
-	display_scanner_menu();
-	while(1)
-	{
-		key = Keypad_GetKey();
-		if (key == '#') 
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
 		{
-			display_main_menu();
-			break;
+			bw_index++;
+			if(bw_index > 9) bw_index = 9;
+			display_pkt_bw(bw_val[bw_index]);
 		}
-		switch(key)
+		else if(temp_key == K_DOWN)
 		{
-			case '1':
-			scan_start_settings();
-			break;
-			
-			case '2':
-			scan_stop__settings();
-			break;
-			
-			case '3':
-			scan_step_settings();
-			break;
-			
-			case '4':
-			scan_time_settings();
-			break;
-			
-			case '5':
-			scan_rssi_settings();
-			break;
-			
-			default:
-			break;
+			bw_index--;
+			if(bw_index < 0) bw_index = 0;
+			display_pkt_bw(bw_val[bw_index]);
 		}
+		else if(temp_key == K_ENTER) break;
 	}
+	radioconfig.bw = bw_val[bw_index];
+	Menu_Navigate(MENU_PARENT);
+	display_pkt_settings();
 }
 
-void scan_start_settings(void)
+void display_pkt_bw(uint32_t bw)
 {
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Start, kHz",16,1);
-	NumberInput_Start(radioconfig.rxstartfreq);
+	clear_line16(32);
+	sprintf(strbuffer,"BW:%dkHz",bw);
+	GUI_ShowString(0,32,strbuffer,16,1);
+}
+
+void pkt_sf_set(void)
+{
+	uint8_t sf = radioconfig.sf;
+	cls();
+	display_pkt_sf(sf);
 	while(1)
 	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,30000,3000000);
-	radioconfig.rxstartfreq = value;
-  //writeconfig();
-	display_scanner_menu();
-}
-
-void scan_stop__settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Stop, kHz",16,1);
-	NumberInput_Start(radioconfig.rxstopfreq);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,30000,3000000);
-	radioconfig.rxstopfreq = value;
-	//writeconfig();
-	display_scanner_menu();
-}
-
-void scan_step_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Step, kHz",16,1);
-	NumberInput_Start(radioconfig.rxstep);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,1,1000000);
-	radioconfig.rxstep = value;
-	//writeconfig();
-	display_scanner_menu();
-}
-
-void scan_time_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Scan time, ms",16,1);
-	NumberInput_Start(radioconfig.rxinterval);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,1,60000);
-	radioconfig.rxinterval = value;
-	//writeconfig();
-	display_scanner_menu();
-}
-
-void scan_rssi_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"RSSI, dBm",16,1);
-	NumberInput_Start(radioconfig.rssitr);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,-127,-10);
-	radioconfig.rssitr = value;
-	//writeconfig();
-	display_scanner_menu();
-}
-
-
-void display_jammer_menu(void)
-{
-	SSD1306_Clear(0);
-	GUI_ShowString(0,0,"1 Start frequency",8,1);
-	GUI_ShowString(0,8,"2 Stop frequency",8,1);
-	GUI_ShowString(0,16,"3 Frequency step",8,1);
-	GUI_ShowString(0,24,"4 Jam time",8,1);
-	GUI_ShowString(0,32,"5 Modulation",8,1);
-}
-
-void jammer_settings(void)
-{
-	display_jammer_menu();
-	while(1)
-	{
-		key = Keypad_GetKey();
-		if (key == '#') 
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
 		{
-			display_main_menu();
-			break;
+			sf++;
+			if(sf > 12) sf = 12;
+			display_pkt_sf(sf);
 		}
-		switch(key)
+		else if(temp_key == K_DOWN)
 		{
-			case '1':
-			jam_start_settings();
-			break;
-			
-			case '2':
-			jam_stop__settings();
-			break;
-			
-			case '3':
-			jam_step_settings();
-			break;
-			
-			case '4':
-			jam_time_settings();
-			break;
-			
-			case '5':
-			jam_mod_settings ();
-			break;
-			
-			default:
-			break;
+			sf--;
+			if(sf < 6) sf = 6;
+			display_pkt_sf(sf);
 		}
+		else if(temp_key == K_ENTER) break;
 	}
+	radioconfig.sf = sf;
+	Menu_Navigate(MENU_PARENT);
+	display_pkt_settings();
 }
 
-void jam_start_settings(void)
+void display_pkt_sf(uint8_t sf)
 {
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Start, kHz",16,1);
-	NumberInput_Start(radioconfig.txstartfreq);
+	clear_line16(32);
+	sprintf(strbuffer,"SF:%d",sf);
+	GUI_ShowString(0,32,strbuffer,16,1);
+}
+
+void pkt_cr_set(void)
+{
+	int8_t cr = radioconfig.cr;
+	cls();
+	display_pkt_cr(cr);
 	while(1)
 	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,30000,3000000);
-	radioconfig.txstartfreq = value;
-	//writeconfig();
-	display_jammer_menu();
-}
-
-void jam_stop__settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Stop, kHz",16,1);
-	NumberInput_Start(radioconfig.txstopfreq);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,30000,3000000);
-	radioconfig.txstopfreq = value;
-	//writeconfig();
-	display_jammer_menu();
-}
-
-void jam_step_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Step, kHz",16,1);
-	NumberInput_Start(radioconfig.txstep);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,1,1000000);
-	radioconfig.txstep = value;
-	//writeconfig();
-	display_jammer_menu();
-}
-
-void jam_time_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Time, ms",16,1);
-	NumberInput_Start(radioconfig.txinterval);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,1,60000);
-	radioconfig.txinterval = value;
-	//writeconfig();
-	display_jammer_menu();
-}
-
-void jam_mod_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Modulation",16,1);
-	NumberInput_Start(radioconfig.txmodulation);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	value = check_param(value,0,2);
-	radioconfig.txmodulation = value;
-	//writeconfig();
-	display_jammer_menu();
-}
-
-
-void display_add_menu(void)
-{
-	SSD1306_Clear(0);
-	GUI_ShowString(0,0,"1 Own ID",8,1);
-	GUI_ShowString(0,8,"2 Pair ID",8,1);
-	GUI_ShowString(0,16,"3 Packet count",8,1);
-	GUI_ShowString(0,24,"4 Sending interval",8,1);
-	GUI_ShowString(0,32,"5 TX power",8,1);
-}
-
-void add_settings(void)
-{
-	display_add_menu();
-	while(1)
-	{
-		key = Keypad_GetKey();
-		if (key == '#') 
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
 		{
-			display_main_menu();
-			break;
+			cr++;
+			if(cr > 4) cr = 4;
+			display_pkt_cr(cr);
 		}
-		switch(key)
+		else if(temp_key == K_DOWN)
 		{
-			case '1':
-			add_own_id_settings();
-			break;
-			
-			case '2':
-			add_pair_id_settings();
-			break;
-			
-			case '3':
-			add_pkt_cnt_settings();
-			break;
-			
-			case '4':
-			add_interval_settings();
-			break;
-			
-			case '5':
-			add_power_settings();
-			break;
-			
-			default:
-			break;
+			cr--;
+			if(cr < 0) cr = 0;
+			display_pkt_cr(cr);
 		}
+		else if(temp_key == K_ENTER) break;
 	}
+	radioconfig.cr = cr;
+	Menu_Navigate(MENU_PARENT);
+	display_pkt_settings();
 }
 
-void add_own_id_settings(void)
+void display_pkt_cr(uint8_t cr)
 {
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Own ID",16,1);
-	NumberInput_Start(radioconfig.id);
-	while(1)
+	clear_line16(32);
+	switch(cr)
 	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	if(value < 0) value = 0;
-	radioconfig.id = value;
-	//writeconfig();
-	display_add_menu();
-}
-
-void add_pair_id_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Pair ID",16,1);
-	NumberInput_Start(radioconfig.pair_id);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	if(value < 0) value = 0;
-	if(value == radioconfig.id) value = radioconfig.id + 1;
-	radioconfig.pair_id = value;
-	//writeconfig();
-	display_add_menu();
-}
-
-void add_pkt_cnt_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Packet count",16,1);
-	NumberInput_Start(radioconfig.pkt_count);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	if(value < 1) value = 1;
-	radioconfig.pkt_count = value;
-	//writeconfig();
-	display_add_menu();
-}
-
-void add_interval_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"Sending interval",16,1);
-	NumberInput_Start(radioconfig.txsendinterval);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	if(value < 100) value = 100;
-	radioconfig.txsendinterval = value;
-	//writeconfig();
-	display_add_menu();
-}
-
-void add_power_settings(void)
-{
-	int32_t value;
-	SSD1306_Clear(0);
-	GUI_ShowString(0,16,"TX power, dBm",16,1);
-	NumberInput_Start(radioconfig.txpower);
-	while(1)
-	{
-		int8_t r = NumberInput_Run(&value);
-		if(r == 1) break;
-		if(r == -1) break; /* canceled */ 
-	}
-	switch(radioconfig.chip)
-	{
-		case 1276:
-		value = check_param(value,2,17);
+		case 0:
+		GUI_ShowString(0,32,"CR: OFF",16,1);
 		break;
 		
-		case 1262:
-		value = check_param(value,-9,22);
+		case 1:
+		GUI_ShowString(0,32,"CR: 4/5",16,1);
 		break;
 		
-		case 1280:
-		value = check_param(value,-18,13);
+		case 2:
+		GUI_ShowString(0,32,"CR: 4/6",16,1);
 		break;
 		
-		case 1121:
-		value = check_param(value,-18,22);
+		case 3:
+		GUI_ShowString(0,32,"CR: 4/7",16,1);
 		break;
 		
-		case 2021:
-		value = check_param(value,-19,22);
-		break;
-		
-		case 3029:
-		value = check_param(value,0,20);
+		case 4:
+		GUI_ShowString(0,32,"CR: 4/8",16,1);
 		break;
 		
 		default:
+		GUI_ShowString(0,32,"CR: INVALID",16,1);
 		break;
 	}
-	radioconfig.txpower = value;
-	radio_set_power(radioconfig.txpower);
-	//writeconfig();
-	display_add_menu();
 }
 
-
-
-void display_status(void)
+void pkt_ldro_set(void)
 {
-	sprintf(strbuffer,"BATT:%.2fV",Vbatt);
-	GUI_ShowString(64,0,strbuffer,8,1);
+	int8_t ldro = radioconfig.ldropt;
+	cls();
+	display_pkt_ldro(ldro);
+	while(1)
+	{
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
+		{
+			ldro++; 
+			if(ldro > 1) ldro = 1;
+			display_pkt_ldro(ldro);
+		}
+		else if(temp_key == K_DOWN)
+		{
+			ldro--;
+			if(ldro < 0) ldro = 0;
+			display_pkt_ldro(ldro);
+		}
+		else if(temp_key == K_ENTER) break;
+	}
+	radioconfig.ldropt = ldro;
+	Menu_Navigate(MENU_PARENT);
+	display_pkt_settings();
 }
 
-void display_scan_rssi(uint32_t freq,float rssi)
+void display_pkt_ldro(uint8_t ldro)
 {
-	char strbuffer[64];
+	clear_line16(32);
+	if(ldro == 0) GUI_ShowString(0,32,"LDROPT: OFF",16,1);
+	else GUI_ShowString(0,32,"LDROPT: ON",16,1);
+}
 
-	GUI_ShowString(0,32,"                ",16,1);
-	GUI_ShowString(0,48,"                ",16,1);
-	sprintf(strbuffer,"FREQ: %d kHz",freq);
+void pkt_sync_set(void)
+{
+	uint8_t sync = radioconfig.sync;
+	cls();
+	display_pkt_sync(sync);
+	while(1)
+	{
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
+		{
+			sync++; //temporary
+			display_pkt_sync(sync);
+		}
+		else if(temp_key == K_DOWN)
+		{
+			sync--;
+			display_pkt_sync(sync);
+		}
+		else if(temp_key == K_ENTER) break;
+	}
+	radioconfig.sync = sync;
+	Menu_Navigate(MENU_PARENT);
+	display_pkt_settings();
+}
+
+void display_pkt_sync(uint8_t sync)
+{
+	sprintf(strbuffer,"SYNC:%d",sync);
 	GUI_ShowString(0,32,strbuffer,16,1);
-	sprintf(strbuffer,"RSSI: %.1f dBm",rssi);
-	GUI_ShowString(0,48,strbuffer,16,1);
 }
 
-void display_jam_freq(uint32_t freq)
+void pkt_exit(void)
 {
-	GUI_ShowString(0,32,"                ",16,1);
-	sprintf(strbuffer,"FREQ: %d kHz",freq);
+	Menu_Navigate(MENU_PARENT);
+	display_settings();
+}
+
+
+
+//own id, pair id, packet count, interval, tx power
+void display_other_settings(void);
+void other_own_id(void);
+void other_pair_id(void);
+void other_pkt_cnt(void);
+void other_pkt_interval(void);
+void other_tx_power(void);
+void other_exit(void);
+
+void display_own_id(uint32_t id);
+void display_pair_id(uint32_t id);
+void display_pkt_cnt(uint32_t cnt);
+void display_pkt_interval(uint32_t interval);
+void display_tx_power(int8_t power);
+
+// Menus  Name 							| Next 							| Prev 									| Parent 						| Child 				| SelectFunction | EnterFunction 						| Text
+MENU_ITEM(m_own_id,		 			m_txpower,					NULL_MENU,							m_own_id,						NULL_MENU,			NULL,							other_own_id,							"\1 Own ID");
+MENU_ITEM(m_txpower,				m_other_exit,				m_own_id,								m_own_id,						NULL_MENU, 			NULL, 						other_tx_power,						"\2 TX power");
+MENU_ITEM(m_other_exit,			NULL_MENU,					m_txpower,							m_pktsettings,			NULL_MENU, 			NULL, 						other_exit,								"\3 Exit           ");
+
+void settings_other(void)
+{
+	Menu_Navigate(MENU_CHILD);
+	display_other_settings();
+}
+
+void display_other_settings(void)
+{
+	cls();
+	menu_display(&m_own_id,0);
+	menu_display(&m_txpower,1);
+	menu_display(&m_other_exit,1);
+}
+
+void other_own_id(void)
+{
+	int32_t id = radioconfig.id;
+	cls();
+	display_own_id(id);
+	while(1)
+	{
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
+		{
+			id++;
+			display_own_id(id);
+		}
+		else if(temp_key == K_DOWN)
+		{
+			id--;
+			if(id < 0) id = 0;
+			display_own_id(id);
+		}
+		else if(temp_key == K_ENTER) break;
+	}
+	radioconfig.id = id;
+	Menu_Navigate(MENU_PARENT);
+	display_other_settings();
+}
+
+void display_own_id(uint32_t id)
+{
+	clear_line16(32);
+	sprintf(strbuffer,"OWN ID:%d",id);
 	GUI_ShowString(0,32,strbuffer,16,1);
 }
+
+void other_tx_power(void)
+{
+	int8_t power = radioconfig.txpower;
+	cls();
+	display_tx_power(power);
+	while(1)
+	{
+		//scankey();
+		temp_key = Key;
+		Key = K_NONE;
+		if(temp_key == K_UP)
+		{
+			power++;
+			if(power > 22) power = 22;
+			display_tx_power(power);
+		}
+		else if(temp_key == K_DOWN)
+		{
+			power--;
+			if(power < -9) power = -9;
+			display_tx_power(power);
+		}
+		else if(temp_key == K_ENTER) break;
+	}
+	radioconfig.txpower = power;
+	Menu_Navigate(MENU_PARENT);
+	display_other_settings();
+}
+
+void display_tx_power(int8_t power)
+{
+	clear_line16(32);
+	sprintf(strbuffer,"POWER:%d",power);
+	GUI_ShowString(0,32,strbuffer,16,1);
+}
+
+void other_exit(void)
+{
+	Menu_Navigate(MENU_PARENT);
+	display_settings();
+}
+
+
+void settings_save(void)
+{
+	writeconfig();
+	menu_display(CurrentMenuItem,1);
+	Menu_Navigate(MENU_PARENT);
+	display_main_menu();
+}
+
+void save_and_reset(void)
+{
+	writeconfig();
+	cls();
+	GUI_ShowString(0,16,"RESET DEVICE",8,1);
+	delay_ms(500);
+	bsp_reset_proc();
+}
+
+void settings_exit(void)
+{
+	menu_display(CurrentMenuItem,1);
+	Menu_Navigate(MENU_PARENT);
+	display_main_menu();
+}
+
+void Generic_Write(const char* Text)
+{
+	if(Text)	
+	{
+		menu_display(CurrentMenuItem,0);
+	}
+}
+
+static void Level1Item3_Enter(void)
+{
+	
+}
+
+void updatescreen(void)
+{
+	//SSD1306_Clear(0);
+	if(!menu_mode)
+	{
+//		sprintf(strbuffer, "%02d:%02d:%02d   %.2fV",timestamp.hour,timestamp.minute,timestamp.second,Vcc);
+//		GUI_ShowString(0,0,strbuffer,16,1);
+	}
+}
+
+void cls(void)
+{
+	SSD1306_Clear(0);
+}
+
+void clear_line16(uint8_t pos)
+{
+	GUI_ShowString(0,pos,BLANK_STRING_16,16,1);
+}
+
+void menu_display(Menu_Item_t* menu,uint8_t mode)
+{
+	GUI_ShowString(0,8*(menu->Text[0]-1),(char*)menu->Text+1,8,mode);
+//	
+//	switch(menu->Text[0])
+//	{
+//		case '\1':
+//		default:
+//		GUI_ShowString(0,0,(char*)menu->Text+1,16,mode);
+//		break;
+//			
+//		case '\2':
+//		GUI_ShowString(0,16,(char*)menu->Text+1,16,mode);
+//		break;
+//			
+//		case '\3':
+//		GUI_ShowString(0,32,(char*)menu->Text+1,16,mode);
+//		break;
+//			
+//		case '\4':
+//		GUI_ShowString(0,48,(char*)menu->Text+1,16,mode);
+//		break;
+//	}
+}
+
 
 

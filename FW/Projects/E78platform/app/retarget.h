@@ -21,10 +21,7 @@
 #include <stdint.h>
 #include <stdbool.h>
 #include "bsp.h"
-//#include "cdc_class.h"
-//#include "usb_lib.h"
-//#include "usb_desc.h"
-//#include "usb_pwr.h"
+#include "uart.h"
 
 /***************************************************************************//**
  * @addtogroup kitdrv
@@ -48,7 +45,8 @@ int __getchar(void);
 int  RETARGET_ReadChar(void);
 int  RETARGET_WriteChar(char c);
 
-void RETARGET_Init(void);
+void RETARGET_SerialInit(void);
+void cbRETARGET_Rx(void);
 
 #ifdef __cplusplus
 }

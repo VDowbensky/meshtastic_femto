@@ -1,16 +1,16 @@
 #include "flash.h"
-#include "rfconfig.h"
 
 uint8_t flashbuffer[CONFIG_SIZE];
 
 void readconfig(void)
 {
-	memcpy((void *)&globalrfconfig,(uint8_t*)(CONFIG_ADDR),sizeof(globalrfconfig));
+	memcpy((void *)&radioconfig,(uint8_t*)(CONFIG_ADDR),sizeof(radioconfig));
 }
 
 void writeconfig(void)
 {
-	memcpy((void *)(&flashbuffer[0]),(uint8_t*)&globalrfconfig,sizeof(globalrfconfig));
+	memcpy((void *)(&flashbuffer[0]),(uint8_t*)&radioconfig,sizeof(radioconfig));
 	flash_erase_page(CONFIG_ADDR);
 	flash_program_bytes(CONFIG_ADDR, flashbuffer, CONFIG_SIZE);
 }
+

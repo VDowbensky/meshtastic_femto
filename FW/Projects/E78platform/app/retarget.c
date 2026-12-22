@@ -1,5 +1,5 @@
 #include "bsp.h"
-#include "retargetserial.h"
+#include "retarget.h"
 
 /* Receive buffer */
 #define RXBUFSIZE    		512                          /**< Buffer size for RX */

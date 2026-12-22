@@ -58,15 +58,15 @@ void lorac_wait_on_busy(void)
 	while(LORAC->SR & 0x100);
 }
 
-void lorac_rfsw_rx(void)
-{
-	gpio_write(RFSW_CTRL_PORT, RFSW_CTRL_PIN,GPIO_LEVEL_HIGH);
-}
+//void lorac_rfsw_rx(void)
+//{
+//	gpio_write(RFSW_CTRL_PORT, RFSW_CTRL_PIN,GPIO_LEVEL_HIGH);
+//}
 
-void lorac_rfsw_tx(void)
-{
-	gpio_write(RFSW_CTRL_PORT, RFSW_CTRL_PIN,GPIO_LEVEL_LOW);
-}
+//void lorac_rfsw_tx(void)
+//{
+//	gpio_write(RFSW_CTRL_PORT, RFSW_CTRL_PIN,GPIO_LEVEL_LOW);
+//}
 
 
 

@@ -1,11 +1,11 @@
 #include "radio_func.h"
 
 //globals
-int8_t minpower;
-int8_t maxpower;
+//int8_t minpower;
+//int8_t maxpower;
 
-uint32_t currfreq;
-uint32_t prevfreq;
+//uint32_t currfreq;
+//uint32_t prevfreq;
 
 //buffers
 uint8_t radio_txbuffer[RADIO_TXBUF_SIZE];
@@ -85,7 +85,7 @@ int8_t radio_init(void)
 int8_t radio_set_freq(uint32_t khz)
 {
 	int8_t err = RADIO_OK;
-	currfreq = khz;
+	//currfreq = khz;
 	prevopmode = opmode;
 	radio_setopmode(RADIO_OPMODE_STBYXOSC);
 	err = (int8_t)sx126x_set_rf_freq(NULL,khz * 1000);
@@ -211,7 +211,7 @@ int8_t radio_stream(uint8_t stream)
 		case 0:
 		default:
 		txmode = 0;
-		led_off();
+		//led_off();
 		err = radio_rx();	
 		break;
 		

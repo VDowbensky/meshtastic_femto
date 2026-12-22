@@ -156,9 +156,5 @@ extern bool packet_sent;
 extern bool packet_received;
 extern bool crc_error; 
 
-extern uint32_t currfreq;
-extern uint32_t prevfreq;
-
-
 
 #endif

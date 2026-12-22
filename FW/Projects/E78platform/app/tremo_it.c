@@ -3,10 +3,6 @@
 #include "adc.h"
 #include "beeper.h"
 
-#define ADC_MS		10
-uint32_t adc_ticks = 0;
-
-
 /**
   * @brief  This function handles NMI exception.
   * @param  None
@@ -93,37 +89,7 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
-	adc_ticks++;
-	if(adc_ticks == ADC_MS)
-	{
-		adc_ticks = 0;
-		kickADC();
-	}
-	
-	if(beeper)
-	{
-		beep_duration--;
-		if(beep_duration == 0) beeper_off();
-	}
-/*	
-	if(master)
-	{
-	 tx_ticks++;
-   if((tx_ticks >= inter_packet_delay) && (master == true))
-   {
-     tx_ticks = 0;
-     txpacketnumber++;
-     //if((txpacketnumber <= txpacketcount) || (contTX)) tx_needed = true;
-		 if(txpacketnumber <= txpacketcount) tx_needed = true;
-     else
-     {
-       tx_needed = false;
-       master = false;
-       printf("SEND_PACKET: DONE\r\n");
-     }
-   }
-	}
-	*/
+	timing_irq_process();
 }
 
 /**

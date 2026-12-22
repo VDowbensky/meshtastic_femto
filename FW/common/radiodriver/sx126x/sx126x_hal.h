@@ -137,6 +137,10 @@ void sx126x_select(const void* context);
 void sx126x_deselect(const void* context);
 uint8_t sx126x_spi_transfer(const void* context,uint8_t b);
 
+void sx126x_rfsw_tx(void);
+void sx126x_rfsw_rx(void);
+void sx126x_rfsw_off(void);
+
 #ifdef __cplusplus
 }
 #endif

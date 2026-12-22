@@ -1,6 +1,5 @@
 #include "sx126x_hal.h"
 #include "bsp.h"
-#include "sx126x_rfsw.h"
 
 #define SX126X_BUSY_TIMEOUT  1000000UL
 
@@ -35,17 +34,17 @@ uint8_t sx126x_spi_transfer(const void* context,uint8_t b)
 	return subghz_spi_transfer(b);
 }
 
-void SX126X_rfsw_tx(void)
+void sx126x_rfsw_tx(void)
 {
-  subghz_rfsw_tx();
+  sx126x_rfsw_tx();
 }
 
-void SX126X_rfsw_rx(void)
+void sx126x_rfsw_rx(void)
 {
   subghz_rfsw_rx();
 } 
 
-void SX126X_rfsw_off(void)
+void sx126x_rfsw_off(void)
 {
   subghz_rfsw_off();
 } 

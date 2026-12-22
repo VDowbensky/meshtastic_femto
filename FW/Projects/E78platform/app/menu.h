@@ -2,13 +2,16 @@
 #define _MENU_H_
 
 #include "bsp.h"
-#include "num_input.h"
+#include "micromenu.h"
+//#include "rtc.h"
+#include "adc.h"
 
+#define KEY_SCAN_CNT		20 //ms
+
+void menu_init(void);
 void menu_proc(void);
-void display_main_screen(void);
-void display_status(void);
-void display_scan_rssi(uint32_t freq,float rssi);
-void display_jam_freq(uint32_t freq);
+void scankeys(void);
+void updatescreen(void);
 
 extern bool menu_mode;
 

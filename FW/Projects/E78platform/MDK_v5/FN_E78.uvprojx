@@ -314,7 +314,7 @@
           </ArmAdsMisc>
           <Cads>
             <interw>1</interw>
-            <Optim>4</Optim>
+            <Optim>7</Optim>
             <oTime>0</oTime>
             <SplitLS>0</SplitLS>
             <OneElfS>1</OneElfS>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>CONFIG_LORA_USE_TCXO</Define>
               <Undefine></Undefine>
-              <IncludePath>.\user;.\radio;.\periph;..\common\chip;..\common\cli;..\common\lib\inc;..\common\micromenu;..\common\radiodriver\lr112x;..\common\radiodriver\sx126x;..\common\SSD1306</IncludePath>
+              <IncludePath>..\app;..\..\..\common\cli;..\periph;..\..\..\common\radiofunc;..\..\..\common\radioproc;..\..\..\common\radiodriver\sx126x;..\..\..\common\SSD1306;..\..\..\common\micromenu;..\..\..\common\mesh;..\SSD1306_hal;..\..\..\MCUs\ASR6601\chip;..\..\..\MCUs\ASR6601\lib\inc;..\..\..\MCUs\ASR6601\AES</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -382,52 +382,17 @@
       </TargetOption>
       <Groups>
         <Group>
-          <GroupName>user</GroupName>
-          <Files>
-            <File>
-              <FileName>app_cli.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\user\app_cli.c</FilePath>
-            </File>
-            <File>
-              <FileName>bsp.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\user\bsp.c</FilePath>
-            </File>
-            <File>
-              <FileName>main.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\user\main.c</FilePath>
-            </File>
-            <File>
-              <FileName>retarget.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\user\retarget.c</FilePath>
-            </File>
-            <File>
-              <FileName>ssd1306_interface.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\user\ssd1306_interface.c</FilePath>
-            </File>
-            <File>
-              <FileName>tremo_it.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\user\tremo_it.c</FilePath>
-            </File>
-          </Files>
-        </Group>
-        <Group>
           <GroupName>startup</GroupName>
           <Files>
             <File>
               <FileName>system_tremo.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\chip\system_tremo.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\chip\system_tremo.c</FilePath>
             </File>
             <File>
               <FileName>startup_tremo.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\common\chip\startup_tremo.s</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\chip\startup_tremo.s</FilePath>
             </File>
           </Files>
         </Group>
@@ -437,207 +402,187 @@
             <File>
               <FileName>tremo_adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_adc.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_adc.c</FilePath>
             </File>
             <File>
               <FileName>tremo_bstimer.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_bstimer.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_bstimer.c</FilePath>
             </File>
             <File>
               <FileName>tremo_crc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_crc.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_crc.c</FilePath>
             </File>
             <File>
               <FileName>tremo_dac.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_dac.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_dac.c</FilePath>
             </File>
             <File>
               <FileName>tremo_delay.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_delay.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_delay.c</FilePath>
             </File>
             <File>
               <FileName>tremo_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_dma.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_dma.c</FilePath>
             </File>
             <File>
               <FileName>tremo_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_flash.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_flash.c</FilePath>
             </File>
             <File>
               <FileName>tremo_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_gpio.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_gpio.c</FilePath>
             </File>
             <File>
               <FileName>tremo_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_i2c.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_i2c.c</FilePath>
             </File>
             <File>
               <FileName>tremo_i2s.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_i2s.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_i2s.c</FilePath>
             </File>
             <File>
               <FileName>tremo_iwdg.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_iwdg.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_iwdg.c</FilePath>
             </File>
             <File>
               <FileName>tremo_lcd.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_lcd.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_lcd.c</FilePath>
             </File>
             <File>
               <FileName>tremo_lptimer.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_lptimer.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_lptimer.c</FilePath>
             </File>
             <File>
               <FileName>tremo_lpuart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_lpuart.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_lpuart.c</FilePath>
             </File>
             <File>
               <FileName>tremo_pwr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_pwr.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_pwr.c</FilePath>
             </File>
             <File>
               <FileName>tremo_rcc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_rcc.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_rcc.c</FilePath>
             </File>
             <File>
               <FileName>tremo_rtc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_rtc.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_rtc.c</FilePath>
             </File>
             <File>
               <FileName>tremo_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_spi.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_spi.c</FilePath>
             </File>
             <File>
               <FileName>tremo_system.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_system.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_system.c</FilePath>
             </File>
             <File>
               <FileName>tremo_timer.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_timer.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_timer.c</FilePath>
             </File>
             <File>
               <FileName>tremo_uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_uart.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_uart.c</FilePath>
             </File>
             <File>
               <FileName>tremo_wdg.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\lib\src\tremo_wdg.c</FilePath>
+              <FilePath>..\..\..\MCUs\ASR6601\lib\src\tremo_wdg.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>peripherals</GroupName>
+          <GroupName>periph</GroupName>
           <Files>
             <File>
               <FileName>adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\adc.c</FilePath>
+              <FilePath>..\periph\adc.c</FilePath>
             </File>
             <File>
               <FileName>beeper.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\beeper.c</FilePath>
+              <FilePath>..\periph\beeper.c</FilePath>
             </File>
             <File>
               <FileName>flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\flash.c</FilePath>
+              <FilePath>..\periph\flash.c</FilePath>
             </File>
             <File>
               <FileName>gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\gpio.c</FilePath>
+              <FilePath>..\periph\gpio.c</FilePath>
             </File>
             <File>
               <FileName>i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\i2c.c</FilePath>
+              <FilePath>..\periph\i2c.c</FilePath>
             </File>
             <File>
               <FileName>lorac.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\lorac.c</FilePath>
+              <FilePath>..\periph\lorac.c</FilePath>
             </File>
             <File>
               <FileName>rtc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\rtc.c</FilePath>
+              <FilePath>..\periph\rtc.c</FilePath>
             </File>
             <File>
               <FileName>spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\spi.c</FilePath>
+              <FilePath>..\periph\spi.c</FilePath>
             </File>
             <File>
               <FileName>uart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\uart.c</FilePath>
+              <FilePath>..\periph\uart.c</FilePath>
             </File>
             <File>
               <FileName>ustimer.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\periph\ustimer.c</FilePath>
+              <FilePath>..\periph\ustimer.c</FilePath>
+            </File>
+            <File>
+              <FileName>rng.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\periph\rng.c</FilePath>
+            </File>
+            <File>
+              <FileName>aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\periph\aes.c</FilePath>
             </File>
           </Files>
         </Group>
         <Group>
-          <GroupName>radio</GroupName>
+          <GroupName>radiofunc</GroupName>
           <Files>
             <File>
-              <FileName>lr112x_config.c</FileName>
+              <FileName>radio_func.c</FileName>
               <FileType>1</FileType>
-              <FilePath>.\radio\lr112x_config.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr112x_interface.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\radio\lr112x_interface.c</FilePath>
-            </File>
-            <File>
-              <FileName>radio.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\radio\radio.c</FilePath>
-            </File>
-            <File>
-              <FileName>sx126x_config.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\radio\sx126x_config.c</FilePath>
-            </File>
-            <File>
-              <FileName>sx126x_interface.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>.\radio\sx126x_interface.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr112x.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\common\radiodriver\lr112x\lr112x.c</FilePath>
-            </File>
-            <File>
-              <FileName>sx126x.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\common\radiodriver\sx126x\sx126x.c</FilePath>
+              <FilePath>..\..\..\common\radiofunc\radio_func.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -647,7 +592,7 @@
             <File>
               <FileName>command_interpreter.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\cli\command_interpreter.c</FilePath>
+              <FilePath>..\..\..\common\cli\command_interpreter.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -657,17 +602,157 @@
             <File>
               <FileName>gui.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\SSD1306\gui.c</FilePath>
+              <FilePath>..\..\..\common\SSD1306\gui.c</FilePath>
             </File>
             <File>
               <FileName>ssd1306.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\SSD1306\ssd1306.c</FilePath>
+              <FilePath>..\..\..\common\SSD1306\ssd1306.c</FilePath>
             </File>
             <File>
-              <FileName>test.c</FileName>
+              <FileName>ssd1306_interface.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\common\SSD1306\test.c</FilePath>
+              <FilePath>..\SSD1306_hal\ssd1306_interface.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>radioproc</GroupName>
+          <Files>
+            <File>
+              <FileName>radio_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radioproc\radio_proc.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radioproc\sx126x_proc.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>radio_hal</GroupName>
+          <Files>
+            <File>
+              <FileName>sx126x_ASR6601.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\radio_hal\sx126x_ASR6601.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>app</GroupName>
+          <Files>
+            <File>
+              <FileName>app_cli.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\app_cli.c</FilePath>
+            </File>
+            <File>
+              <FileName>bsp.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\bsp.c</FilePath>
+            </File>
+            <File>
+              <FileName>main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\main.c</FilePath>
+            </File>
+            <File>
+              <FileName>menu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\menu.c</FilePath>
+            </File>
+            <File>
+              <FileName>retarget.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\retarget.c</FilePath>
+            </File>
+            <File>
+              <FileName>ring_buffer.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\ring_buffer.c</FilePath>
+            </File>
+            <File>
+              <FileName>tremo_it.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\app\tremo_it.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>micromenu</GroupName>
+          <Files>
+            <File>
+              <FileName>MicroMenu.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\micromenu\MicroMenu.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>meshtastic</GroupName>
+          <Files>
+            <File>
+              <FileName>meshtastic.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\mesh\meshtastic.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_crypto.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\mesh\meshtastic_crypto.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_packet.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\mesh\meshtastic_packet.c</FilePath>
+            </File>
+            <File>
+              <FileName>meshtastic_pb.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\mesh\meshtastic_pb.c</FilePath>
+            </File>
+            <File>
+              <FileName>pb_functions.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\mesh\pb_functions.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>sx126x</GroupName>
+          <Files>
+            <File>
+              <FileName>lr_fhss_mac.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\sx126x\lr_fhss_mac.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x_bpsk.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_bpsk.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x_driver_version.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_driver_version.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x_hal.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x_lr_fhss.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_lr_fhss.c</FilePath>
             </File>
           </Files>
         </Group>

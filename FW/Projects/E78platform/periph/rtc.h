@@ -10,4 +10,7 @@ void rtc_set(uint16_t y,uint8_t mon,uint8_t d,uint8_t h,uint8_t min,uint8_t s);
 extern rtc_calendar_t timestamp;
 extern bool rtc_flag;
 
+extern volatile uint8_t month,day,hour,min,sec;
+extern volatile uint16_t year;
+
 #endif

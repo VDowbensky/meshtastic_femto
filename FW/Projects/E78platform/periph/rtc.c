@@ -3,6 +3,9 @@
 rtc_calendar_t timestamp;
 bool rtc_flag;
 
+//volatile uint32_t timestamp;
+volatile uint8_t month,day,hour,min,sec;
+volatile uint16_t year;
 
 void rtc_init(void)
 {

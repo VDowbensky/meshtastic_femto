@@ -18,9 +18,10 @@ void SSD1306_Select(void);
 void SSD1306_Deselect(void);
 uint8_t SSD1306_spi_transfer(uint8_t b);
 void SSD1306_WriteByte(uint8_t b);
-void SSD1306_Command(bool cmd);
+void SSD1306_WriteCommand(bool cmd);
 void SSD1306_Reset(void);
 void SSD1306_WR_Byte(uint8_t dat,uint8_t cmd); 
+void SSD1306_WriteData(uint8_t *data,uint16_t len);
 
 extern char strbuffer[];
 

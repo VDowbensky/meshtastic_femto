@@ -4,7 +4,7 @@
 #include "bsp.h"
 #include "flash.h"
 #include "sx126x.h"
-#include "sx126x_rfsw.h"
+#include "sx126x_hal.h"
 
 sx126x_status_t SX126x_init(void);
 sx126x_status_t SX126x_set_mod_params(uint16_t bw_khz,uint8_t sf,uint8_t cr,uint8_t ldropt);

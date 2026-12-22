@@ -106,30 +106,30 @@ int8_t SX126X_setopmode(uint8_t mode)
   {
     case RADIO_OPMODE_SLEEP:
     opmode = RADIO_OPMODE_SLEEP;
-		SX126X_rfsw_off();
+		sx126x_rfsw_off();
     sx126x_set_sleep(NULL,SX126X_SLEEP_CFG_COLD_START); //SX126X_SLEEP_CFG_WARM_START
     return RADIO_OK;
 
     case RADIO_OPMODE_STBYRC:
     opmode = RADIO_OPMODE_STBYRC;
-		SX126X_rfsw_off();
+		sx126x_rfsw_off();
     sx126x_set_standby(NULL,SX126X_STANDBY_CFG_RC);
     return RADIO_OK;
 
     case RADIO_OPMODE_STBYXOSC:
     opmode = RADIO_OPMODE_STBYXOSC;
-		SX126X_rfsw_off();
+		sx126x_rfsw_off();
     sx126x_set_standby(NULL,SX126X_STANDBY_CFG_XOSC);
     return RADIO_OK;
 
     case RADIO_OPMODE_FS:
     opmode = RADIO_OPMODE_FS;
-		SX126X_rfsw_off();
+		sx126x_rfsw_off();
     sx126x_set_fs(NULL);
     return RADIO_OK;
 
     case RADIO_OPMODE_TX:
-		SX126X_rfsw_tx();
+		sx126x_rfsw_tx();
     opmode = RADIO_OPMODE_TX;
     sx126x_set_tx_with_timeout_in_rtc_step(NULL,0xffffff); //temp.
     return RADIO_OK;
@@ -137,18 +137,18 @@ int8_t SX126X_setopmode(uint8_t mode)
     case RADIO_OPMODE_RX:
     opmode = RADIO_OPMODE_RX;
 		//sx126x_set_dio_irq_params(NULL,SX126X_IRQ_RX_DONE | SX126X_IRQ_CRC_ERROR,SX126X_IRQ_RX_DONE,SX126X_IRQ_NONE,SX126X_IRQ_NONE);
-		SX126X_rfsw_rx();
+		sx126x_rfsw_rx();
     sx126x_set_rx_with_timeout_in_rtc_step(NULL,0xffffff); //temp.
     return RADIO_OK;
 
     case RADIO_OPMODE_TXSTREAMCW:
-		SX126X_rfsw_tx();
+		sx126x_rfsw_tx();
     opmode = RADIO_OPMODE_TXSTREAMCW;
     sx126x_set_tx_cw(NULL);
     return RADIO_OK;
 
     case RADIO_OPMODE_TXSTREAMPRE:
-		SX126X_rfsw_tx();
+		sx126x_rfsw_tx();
     opmode = RADIO_OPMODE_TXSTREAMPRE;
     sx126x_set_tx_infinite_preamble(NULL);
     return RADIO_OK;

@@ -10,12 +10,17 @@
 #include "tremo_uart.h"
 #include "tremo_adc.h"
 #include "tremo_delay.h"
-#include "retargetserial.h"
-//#include "aes_proc.h"
+#include "retarget.h"
+#include "lorac.h"
+#include "radio_proc.h"
+#include "gui.h"
 
 #define HW_VERSION    2
 #define FW_VERSION		0
 #define FW_REVISION		1
+
+#define KEY_SCAN_CNT		20 //ms
+#define ADC_MS					10
 
 #define TXD0_PORT						GPIOB
 #define TXD0_PIN						GPIO_PIN_1
@@ -33,8 +38,14 @@
 #define K_UP_PIN						GPIO_PIN_9
 #define K_DOWN_PORT					GPIOA
 #define K_DOWN_PIN					GPIO_PIN_4
-#define K_OK_PORT						GPIOA
-#define K_OK_PIN						GPIO_PIN_5
+#define K_ENTER_PORT				GPIOA
+#define K_ENTER_PIN					GPIO_PIN_5
+
+#define K_NONE							255
+#define K_UP								0
+#define K_DOWN							1
+#define K_ENTER							2
+#define KEY_COUNT	          3
 
 //BATT measuring switch
 #define VBATT_MEAS_PORT			GPIOA
@@ -126,5 +137,14 @@
 void init_power_clk(void);
 void init_peripherals(void);
 void init_radio_specific(void);
-void oled_test(void);
+//void oled_test(void);
+void led_on(void);
+void led_off(void);
+void timing_irq_process(void);
+void scankeys(void);
+void bsp_reset_proc(void);
+
+extern volatile uint8_t Key;
+extern volatile uint32_t msec;
+
 #endif

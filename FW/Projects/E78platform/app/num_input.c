@@ -1,6 +1,7 @@
 #include "num_input.h"
 #include "keypad.h"
 #include "ssd1306.h"
+#include "gui.h"
 
 #define MAX_DIGITS 9
 

@@ -130,7 +130,6 @@ void scankey(void);
 
 extern volatile bool RxRestartFlag;
 extern volatile uint8_t Key;
-
 extern volatile uint32_t msec;
 
 #endif

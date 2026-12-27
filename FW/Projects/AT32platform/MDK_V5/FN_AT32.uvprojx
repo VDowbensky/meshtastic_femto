@@ -339,7 +339,7 @@
               <MiscControls></MiscControls>
               <Define>AT32F413CBT7,USE_STDPERIPH_DRIVER,CFG_TUD_ENABLED=1,CFG_TUSB_MCU=OPT_MCU_AT32F413</Define>
               <Undefine></Undefine>
-              <IncludePath>..\app;..\cli;..\mesh;..\middlewares\usbd_class\cdc;..\middlewares\usbd_drivers\inc;..\periph;..\SSD1306;..\radiohal;..\radioproc;..\radiofunc;..\..\radiodriver\llcc68;..\..\radiodriver\lr11xx;..\..\radiodriver\lr20xx;..\..\radiodriver\pan3029;..\..\radiodriver\sx126x;..\..\radiodriver\sx128x;..\..\radiodriver\sx127x;..\tinyUSB\hw;..\tinyUSB;..\tinyUSB\src\class\cdc;..\tinyUSB\src\common;..\tinyUSB\src\device;..\tinyUSB\src;..\tinyUSB\src\portable\st\stm32_fsdev;..\..\mesh;..\..\AT32F413\drivers\inc;..\..\AT32F413\cmsis\cm4\core_support;..\..\AT32F413\cmsis\cm4\device_support;..\..\AES</IncludePath>
+              <IncludePath>..\app;..\..\..\common\cli;..\..\..\common\mesh;..\periph;..\SSD1306;..\radiohal;..\..\..\common\radioproc;..\..\..\common\radiofunc;..\..\..\common\radiodriver\llcc68;..\..\..\common\radiodriver\lr11xx;..\..\..\common\radiodriver\lr20xx;..\..\..\common\radiodriver\pan3029;..\..\..\common\radiodriver\sx126x;..\..\..\common\radiodriver\sx127x;..\tinyUSB\hw;..\tinyUSB;..\..\..\MCUs\AT32F413\drivers\inc;..\..\..\MCUs\AT32F413\cmsis\cm4\core_support;..\..\..\MCUs\AT32F413\cmsis\cm4\device_support;..\tinyUSB\src\class\cdc;..\tinyUSB\src\common;..\tinyUSB\src\device;..\tinyUSB\src;..\tinyUSB\src\portable\st\stm32_fsdev;..\..\..\common\AES;..\..\..\common\radiodriver\hal_low_level;..\..\..\common\radiodriver\sx128x</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -439,14 +439,19 @@
               <FilePath>..\periph\wk_usart.c</FilePath>
             </File>
             <File>
+              <FileName>wk_usbfs.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\periph\wk_usbfs.c</FilePath>
+            </File>
+            <File>
               <FileName>wk_wdt.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\periph\wk_wdt.c</FilePath>
             </File>
             <File>
-              <FileName>wk_usbfs.c</FileName>
+              <FileName>rng.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\periph\wk_usbfs.c</FilePath>
+              <FilePath>..\periph\rng.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -456,112 +461,112 @@
             <File>
               <FileName>at32f413_acc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_acc.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_acc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_adc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_adc.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_adc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_bpr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_bpr.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_bpr.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_can.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_can.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_can.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_crc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_crc.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_crc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_crm.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_crm.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_crm.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_debug.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_debug.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_debug.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_dma.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_dma.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_dma.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_exint.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_exint.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_exint.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_flash.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_flash.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_flash.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_gpio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_gpio.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_gpio.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_i2c.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_i2c.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_i2c.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_misc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_misc.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_misc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_pwc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_pwc.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_pwc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_rtc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_rtc.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_rtc.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_sdio.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_sdio.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_sdio.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_spi.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_spi.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_spi.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_tmr.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_tmr.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_tmr.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_usart.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_usart.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_usart.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_usb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_usb.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_usb.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_wdt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_wdt.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_wdt.c</FilePath>
             </File>
             <File>
               <FileName>at32f413_wwdt.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\drivers\src\at32f413_wwdt.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\drivers\src\at32f413_wwdt.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -571,12 +576,12 @@
             <File>
               <FileName>system_at32f413.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AT32F413\cmsis\cm4\device_support\system_at32f413.c</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\cmsis\cm4\device_support\system_at32f413.c</FilePath>
             </File>
             <File>
               <FileName>startup_at32f413.s</FileName>
               <FileType>2</FileType>
-              <FilePath>..\..\AT32F413\cmsis\cm4\device_support\startup\mdk\startup_at32f413.s</FilePath>
+              <FilePath>..\..\..\MCUs\AT32F413\cmsis\cm4\device_support\startup\mdk\startup_at32f413.s</FilePath>
             </File>
           </Files>
         </Group>
@@ -586,7 +591,7 @@
             <File>
               <FileName>command_interpreter.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\cli\command_interpreter.c</FilePath>
+              <FilePath>..\..\..\common\cli\command_interpreter.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -634,11 +639,6 @@
               <FilePath>..\app\num_input.c</FilePath>
             </File>
             <File>
-              <FileName>test_packet.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\app\test_packet.c</FilePath>
-            </File>
-            <File>
               <FileName>ring_buffer.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\app\ring_buffer.c</FilePath>
@@ -681,12 +681,7 @@
             <File>
               <FileName>radio_func.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\radiofunc\radio_func.c</FilePath>
-            </File>
-            <File>
-              <FileName>userdata_defs.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\radiofunc\userdata_defs.c</FilePath>
+              <FilePath>..\..\..\common\radiofunc\radio_func.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -696,37 +691,37 @@
             <File>
               <FileName>lr112x_proc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\radioproc\lr112x_proc.c</FilePath>
-            </File>
-            <File>
-              <FileName>pan_proc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\radioproc\pan_proc.c</FilePath>
-            </File>
-            <File>
-              <FileName>radio_proc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\radioproc\radio_proc.c</FilePath>
-            </File>
-            <File>
-              <FileName>sx126x_proc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\radioproc\sx126x_proc.c</FilePath>
-            </File>
-            <File>
-              <FileName>sx128x_proc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\radioproc\sx128x_proc.c</FilePath>
+              <FilePath>..\..\..\common\radioproc\lr112x_proc.c</FilePath>
             </File>
             <File>
               <FileName>lr202x_proc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\radioproc\lr202x_proc.c</FilePath>
+              <FilePath>..\..\..\common\radioproc\lr202x_proc.c</FilePath>
+            </File>
+            <File>
+              <FileName>pan_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radioproc\pan_proc.c</FilePath>
+            </File>
+            <File>
+              <FileName>radio_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radioproc\radio_proc.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx126x_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radioproc\sx126x_proc.c</FilePath>
             </File>
             <File>
               <FileName>sx127x_proc.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\radioproc\sx127x_proc.c</FilePath>
+              <FilePath>..\..\..\common\radioproc\sx127x_proc.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx128x_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radioproc\sx128x_proc.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -736,62 +731,62 @@
             <File>
               <FileName>lr11xx_bootloader.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_bootloader.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_bootloader.c</FilePath>
             </File>
             <File>
               <FileName>lr11xx_crypto_engine.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_crypto_engine.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_crypto_engine.c</FilePath>
             </File>
             <File>
               <FileName>lr11xx_driver_version.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_driver_version.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_driver_version.c</FilePath>
             </File>
             <File>
               <FileName>lr11xx_gnss.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_gnss.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_lr_fhss.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_lr_fhss.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_radio.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_radio.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_radio_timings.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_radio_timings.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_regmem.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_regmem.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_rttof.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_rttof.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_system.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_system.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr11xx_wifi.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_wifi.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_gnss.c</FilePath>
             </File>
             <File>
               <FileName>lr11xx_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr11xx\lr11xx_hal.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_lr_fhss.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_lr_fhss.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_radio.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_radio.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_radio_timings.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_radio_timings.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_regmem.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_regmem.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_rttof.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_rttof.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_system.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_system.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr11xx_wifi.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr11xx\lr11xx_wifi.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -801,97 +796,97 @@
             <File>
               <FileName>lr20xx_driver_version.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_driver_version.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_bluetooth_le.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_bluetooth_le.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_bpsk.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_bpsk.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_common.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_common.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_fifo.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_fifo.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_flrc.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_flrc.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_fsk.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_fsk.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_lora.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_lora.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_lr_fhss.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_lr_fhss.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_ook.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_ook.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_oqpsk_15_4.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_oqpsk_15_4.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_wi_sun.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_wi_sun.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_wm_bus.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_wm_bus.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_radio_z_wave.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_radio_z_wave.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_regmem.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_regmem.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_rttof.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_rttof.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_system.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_system.c</FilePath>
-            </File>
-            <File>
-              <FileName>lr20xx_workarounds.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_workarounds.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_driver_version.c</FilePath>
             </File>
             <File>
               <FileName>lr20xx_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\lr20xx\lr20xx_hal.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_hal.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_bluetooth_le.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_bluetooth_le.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_bpsk.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_bpsk.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_common.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_common.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_fifo.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_fifo.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_flrc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_flrc.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_fsk.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_fsk.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_lora.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_lora.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_lr_fhss.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_lr_fhss.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_ook.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_ook.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_oqpsk_15_4.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_oqpsk_15_4.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_wi_sun.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_wi_sun.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_wm_bus.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_wm_bus.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_radio_z_wave.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_radio_z_wave.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_regmem.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_regmem.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_rttof.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_rttof.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_system.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_system.c</FilePath>
+            </File>
+            <File>
+              <FileName>lr20xx_workarounds.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\radiodriver\lr20xx\lr20xx_workarounds.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -901,7 +896,7 @@
             <File>
               <FileName>pan_rf.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\pan3029\pan_rf.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\pan3029\pan_rf.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -911,12 +906,12 @@
             <File>
               <FileName>sx128x.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx128x\sx128x.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx128x\sx128x.c</FilePath>
             </File>
             <File>
               <FileName>sx128x_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx128x\sx128x_hal.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx128x\sx128x_hal.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -924,9 +919,9 @@
           <GroupName>radio_hal</GroupName>
           <Files>
             <File>
-              <FileName>pan_interface.c</FileName>
+              <FileName>llcc68_interface.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\radiohal\pan_interface.c</FilePath>
+              <FilePath>..\radiohal\llcc68_interface.c</FilePath>
             </File>
             <File>
               <FileName>lr11xx_interface.c</FileName>
@@ -939,9 +934,19 @@
               <FilePath>..\radiohal\lr20xx_interface.c</FilePath>
             </File>
             <File>
+              <FileName>pan_interface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\radiohal\pan_interface.c</FilePath>
+            </File>
+            <File>
               <FileName>sx126x_interface.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\radiohal\sx126x_interface.c</FilePath>
+            </File>
+            <File>
+              <FileName>sx127x_interface.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\radiohal\sx127x_interface.c</FilePath>
             </File>
             <File>
               <FileName>sx128x_interface.c</FileName>
@@ -949,9 +954,9 @@
               <FilePath>..\radiohal\sx128x_interface.c</FilePath>
             </File>
             <File>
-              <FileName>sx127x_interface.c</FileName>
+              <FileName>userdata_defs.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\radiohal\sx127x_interface.c</FilePath>
+              <FilePath>..\radiohal\userdata_defs.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -961,37 +966,34 @@
             <File>
               <FileName>lr_fhss_mac.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx126x\lr_fhss_mac.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx126x\lr_fhss_mac.c</FilePath>
             </File>
             <File>
               <FileName>sx126x.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx126x\sx126x.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x.c</FilePath>
             </File>
             <File>
               <FileName>sx126x_bpsk.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx126x\sx126x_bpsk.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_bpsk.c</FilePath>
             </File>
             <File>
               <FileName>sx126x_driver_version.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx126x\sx126x_driver_version.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_driver_version.c</FilePath>
             </File>
             <File>
               <FileName>sx126x_hal.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx126x\sx126x_hal.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_hal.c</FilePath>
             </File>
             <File>
               <FileName>sx126x_lr_fhss.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\radiodriver\sx126x\sx126x_lr_fhss.c</FilePath>
+              <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_lr_fhss.c</FilePath>
             </File>
           </Files>
-        </Group>
-        <Group>
-          <GroupName>sx127x</GroupName>
         </Group>
         <Group>
           <GroupName>tinyUSB</GroupName>
@@ -1052,34 +1054,29 @@
           <GroupName>mesh</GroupName>
           <Files>
             <File>
-              <FileName>meshcore.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\mesh\meshcore.c</FilePath>
-            </File>
-            <File>
               <FileName>meshtastic.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\mesh\meshtastic.c</FilePath>
+              <FilePath>..\..\..\common\mesh\meshtastic.c</FilePath>
             </File>
             <File>
               <FileName>meshtastic_crypto.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\mesh\meshtastic_crypto.c</FilePath>
+              <FilePath>..\..\..\common\mesh\meshtastic_crypto.c</FilePath>
             </File>
             <File>
               <FileName>meshtastic_packet.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\mesh\meshtastic_packet.c</FilePath>
+              <FilePath>..\..\..\common\mesh\meshtastic_packet.c</FilePath>
             </File>
             <File>
               <FileName>meshtastic_pb.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\mesh\meshtastic_pb.c</FilePath>
+              <FilePath>..\..\..\common\mesh\meshtastic_pb.c</FilePath>
             </File>
             <File>
               <FileName>pb_functions.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\mesh\pb_functions.c</FilePath>
+              <FilePath>..\..\..\common\mesh\pb_functions.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -1089,7 +1086,7 @@
             <File>
               <FileName>tiny_aes.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\AES\tiny_aes.c</FilePath>
+              <FilePath>..\..\..\common\AES\tiny_aes.c</FilePath>
             </File>
           </Files>
         </Group>

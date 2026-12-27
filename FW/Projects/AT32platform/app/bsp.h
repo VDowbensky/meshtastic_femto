@@ -1,6 +1,13 @@
 #ifndef _BSP_H_
 #define _BSP_H_
 
+//#define RFCHIP 1276
+//#define RFCHIP 1262
+//#define RFCHIP 1280
+#define RFCHIP 1121
+//#define RFCHIP 2021
+//#define RFCHIP 3029
+
 #include <stdio.h>
 #include <stdint.h>
 #include <string.h>
@@ -19,6 +26,7 @@
 #include "ring_buffer.h"
 #include "tusb.h"
 #include "usb_task.h"
+#include "rng.h"
 
 #define HW_VERSION				1
 #define FW_VERSION				0
@@ -49,5 +57,8 @@ extern volatile bool MinFlag;
 extern volatile bool usb_flag;
 extern volatile bool display_active;
 extern volatile uint32_t display_cnt;
+
+#define led_on rxled_on
+#define led_off rxled_off
 
 #endif

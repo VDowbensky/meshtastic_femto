@@ -343,7 +343,7 @@ void print_meshtastic_packet(void)
 uint16_t meshtastic_buildTx(uint8_t channel_hash,uint32_t to,MeshPortNum_t portnum,const uint8_t *payload, uint16_t payload_len,bool want_ack,bool ok_to_mqtt,uint8_t *out,uint8_t tx_hop_limit)
 {
   // Note: ROLE_CLIENT_MUTE only suppresses rebroadcasting others' packets,
-  // not originating our own. Relay filtering happens in the RX path.
+  // not origin                                                        ating our own. Relay filtering happens in the RX path.
   uint8_t data_buf[240];
   uint16_t data_len = meshEncodeData(data_buf,sizeof(data_buf),portnum,payload,payload_len,false,ok_to_mqtt);
   if (data_len == 0) return 0;

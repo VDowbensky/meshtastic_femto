@@ -20,8 +20,6 @@ void cli_info(int argc, char **argv);
 void cli_getver(int argc, char **argv);
 void cli_getdevid(int argc, char **argv);
 void cli_setdevid(int argc, char **argv);
-void cli_getpairid(int argc, char **argv);
-void cli_setpairid(int argc, char **argv);
 //RF settings
 
 void cli_getfreq(int argc, char **argv);
@@ -45,22 +43,20 @@ void cli_setpacketparams(int argc, char **argv);
 //debug functions
 void cli_readreg(int argc, char **argv);
 void cli_writereg(int argc, char **argv);
-
+#if RFCHIP == 3029
 void cli_pan_readreg(int argc, char **argv);
 void cli_pan_writereg(int argc, char **argv);
-
+void cli_pan_dumpregs(int argc, char **argv);
+#endif
 void cli_initconfig(int argc, char **argv);
 void cli_storeconfig(int argc, char **argv);
 
 void cli_dumpregs(int argc, char **argv);
 
-void cli_pan_dumpregs(int argc, char **argv);
+
 
 
 //void cli_storeconfig(int argc, char **argv);
-
-void cli_sendburst(int argc, char **argv);
-void cli_stopburst (int argc, char **argv);
 void cli_txstream(int argc, char **argv);
 
 void cli_getstats(int argc, char **argv);
@@ -75,23 +71,6 @@ void cli_radioinit(int argc, char **argv);
 
 void cli_setopmode(int argc, char **argv);
 
-//special tests
-//void cli_sweeptx(int argc, char **argv);
-//void cli_sweeprx(int argc, char **argv);
-
-//new
-void cli_getscanparams(int argc, char **argv);
-void cli_setscanparams(int argc, char **argv);
-void cli_scan(int argc, char **argv);
-void cli_getjamparams(int argc, char **argv);
-void cli_setjamparams(int argc, char **argv);
-void cli_jam(int argc, char **argv);
- 
-void cli_getworkmode(int argc, char **argv);
-//void cli_setpaconfig(int argc, char **argv); //technological
-void cli_getpacketformat(int argc, char **argv);
-void cli_setpacketformat(int argc, char **argv);
-
 CommandEntry_t commands[] =
   {
     //general
@@ -100,8 +79,6 @@ CommandEntry_t commands[] =
     COMMAND_ENTRY("GET_VERSION", "", cli_getver, "Get HW/FW version"),
     COMMAND_ENTRY("GET_DEVID", "", cli_getdevid, "Get device ID"),
     COMMAND_ENTRY("SET_DEVID", "w", cli_setdevid, "Get device ID"),
-		COMMAND_ENTRY("GET_PAIRID", "", cli_getpairid, "Get pair ID"),
-    COMMAND_ENTRY("SET_PAIRID", "w", cli_setpairid, "Get pair ID"),
     //RF settings
     COMMAND_ENTRY("GET_FREQ", "", cli_getfreq, "Get frequency settings"),
     COMMAND_ENTRY("SET_FREQ", "w", cli_setfreq, "Set frequency settings"),
@@ -121,8 +98,6 @@ CommandEntry_t commands[] =
     COMMAND_ENTRY("SET_PACKETPARAMS", "wwwwww", cli_setpacketparams, "Set LoRa packet parameters"),
                         
     //RF tests
-    COMMAND_ENTRY("START_TX", "www", cli_sendburst, "Start packet burst"),
-    COMMAND_ENTRY("STOP_TX", "", cli_stopburst, "Stop packet burst"),
     COMMAND_ENTRY("TX_STREAM", "v", cli_txstream, "Start/stop TX stream"),
 		
 		COMMAND_ENTRY("GET_STATS", "", cli_getstats, ""),
@@ -133,11 +108,11 @@ CommandEntry_t commands[] =
     COMMAND_ENTRY("READ_REG", "w", cli_readreg, ""),
     COMMAND_ENTRY("WRITE_REG", "ww", cli_writereg, ""),
     COMMAND_ENTRY("DUMP_REGS", "ww", cli_dumpregs, ""),
-		
+#if RFCHIP == 3029		
 		COMMAND_ENTRY("PAN_READREG", "ww", cli_pan_readreg, ""),
     COMMAND_ENTRY("PAN_WRITEREG", "www", cli_pan_writereg, ""),
 		COMMAND_ENTRY("PAN_DUMPREGS", "www", cli_pan_dumpregs, ""),
-                        
+#endif                      
     COMMAND_ENTRY("INIT_CONFIG", "ww", cli_initconfig, ""),
 		COMMAND_ENTRY("STORE_CONFIG", "", cli_storeconfig, ""),
     //COMMAND_ENTRY("SET_PACONFIG", "ww", cli_setpaconfig, ""), //technological
@@ -145,20 +120,6 @@ CommandEntry_t commands[] =
 		COMMAND_ENTRY("GET_CHIP", "", cli_getchip, ""),
 		COMMAND_ENTRY("RADIO_INIT", "", cli_radioinit, ""),
 		COMMAND_ENTRY("SET_OPMODE", "w", cli_setopmode, ""),
-		
-//    COMMAND_ENTRY("SWEEP_TX", "wwwww", cli_sweeptx, "TX sweep"),
-//    COMMAND_ENTRY("SWEEP_RX", "wwwww", cli_sweeprx, "RX scan"),
-		
-		COMMAND_ENTRY("GET_SCANPARAMS", "", cli_getscanparams, "Get RX scan parameters"),
-		COMMAND_ENTRY("SET_SCANPARAMS", "wwwww", cli_setscanparams, "Get RX scan parameters"),
-		COMMAND_ENTRY("SCAN", "w", cli_scan, ""),
-		COMMAND_ENTRY("GET_JAMPARAMS", "", cli_getjamparams, "Get TX jamming parameters"),
-		COMMAND_ENTRY("SET_JAMPARAMS", "wwwww", cli_setjamparams, "Get TX jamming parameters"),
-		COMMAND_ENTRY("JAM", "w", cli_jam, ""),
-		
-		COMMAND_ENTRY("GET_WORKMODE", "", cli_getworkmode, ""),
-		COMMAND_ENTRY("GET_PKTFORMAT", "", cli_getpacketformat, ""),
-		COMMAND_ENTRY("SET_PKTFORMAT", "w", cli_setpacketformat, ""),
 		
 		COMMAND_ENTRY(NULL, NULL, NULL, NULL)
   };
@@ -224,18 +185,6 @@ void cli_setdevid(int argc, char **argv)
   radioconfig.id = ciGetUnsigned(argv[1]);
   writeconfig();
   printf("SET_DEVID: %d\r\n", radioconfig.id);
-}
-
-void cli_getpairid(int argc, char **argv)
-{
-  printf("GET_PAIRID: %d\r\n", radioconfig.pair_id);
-}
-
-void cli_setpairid(int argc, char **argv)
-{
-  radioconfig.pair_id = ciGetUnsigned(argv[1]);
-  writeconfig();
-  printf("SET_PAIRID: %d\r\n", radioconfig.pair_id);
 }
 
 void cli_getfreq(int argc, char **argv)
@@ -451,27 +400,6 @@ void cli_setpacketparams(int argc, char **argv)
 }
 
 //System tests
-void cli_sendburst(int argc, char **argv)
-{
-  txpacketcount = ciGetUnsigned(argv[1]);
-  if(txpacketcount == 0) txpacketcount = 1;
-  inter_packet_delay = ciGetUnsigned(argv[2]);
-  radioconfig.pair_id = ciGetUnsigned(argv[3]);
-  if(inter_packet_delay < 100) inter_packet_delay = 100;
-  radio_startburst();
-  printf("START_TX: %d,%d\r\n",txpacketcount,inter_packet_delay);
-}
-
-void cli_stopburst (int argc, char **argv)
-{
-  if(master)
-  {
-    master = false;
-    tx_request = false;
-    printf("STOP_TX: OK\r\n");
-  }
-  else printf("STOP_TX: ERROR\r\n");
-}
 
 void cli_txstream(int argc, char **argv)
 {
@@ -560,7 +488,7 @@ void cli_dumpregs(int argc, char **argv)
 void cli_initconfig(int argc, char **argv)
 {
   printf("INIT_CONFIG: ");
-	int8_t err = radio_initconfig(ciGetUnsigned(argv[1]),ciGetUnsigned(argv[2]));
+	int8_t err = radio_initconfig();
   if(err == RADIO_OK) printf("OK\r\n");
   else printerror(err);
 }
@@ -647,37 +575,6 @@ void cli_radioinit(int argc, char **argv)
 	else printerror(err);
 }
 
-void cli_getworkmode(int argc, char **argv)
-{
-	printf("GET_WORKMODE: ");
-	switch(workmode)
-	{
-		case WORK_MODE_IDLE:
-		printf("IDLE");
-		break;
-		
-		case WORK_MODE_PACKET:
-		printf("SNIFFER");
-		break;
-		
-		case WORK_MODE_SCANNER:
-		printf("SCANNER");
-		break;
-		
-		case WORK_MODE_JAMMER:
-		printf("JAMMER");
-		break;
-		
-		case WORK_MODE_TEST:
-		printf("TEST");
-		break;
-		
-		default:
-		printf("UNKNOWN");
-		break;
-	}
-	printf("\r\n");
-}
 
 void cli_getpacketformat(int argc, char **argv)
 {
@@ -692,105 +589,7 @@ void cli_setpacketformat(int argc, char **argv)
 	printf("SET_PKTFORMAT: %d\r\n",radioconfig.pktformat);
 }
 
-void cli_getscanparams(int argc, char **argv)
-{
-	printf("GET_SCANPARAMS: START=%d,STOP=%d,STEP=%d,TIME=%d,RSSI=%.1f\r\n",radioconfig.rxstartfreq,radioconfig.rxstopfreq,radioconfig.rxstep,radioconfig.rxinterval,radioconfig.rssitr);
-}
-
-void cli_setscanparams(int argc, char **argv)
-{
-	uint32_t start = ciGetUnsigned(argv[1]);
-	uint32_t stop = ciGetUnsigned(argv[2]);
-	uint32_t step = ciGetUnsigned(argv[3]);
-	uint32_t time = ciGetUnsigned(argv[4]);
-	float rssi = ciGetFloat(argv[5]);
-	if(stop < (start+step)) stop = start+step;
-	if(rssi > -1.0) rssi = -1.0;
-	if(rssi < -127.5) rssi = -127.5;
-	time = check_param(time,10,100000);
-	radioconfig.rxstartfreq = start;
-	radioconfig.rxstopfreq = stop;
-	radioconfig.rxstep = step;
-	radioconfig.rxinterval = time;
-	radioconfig.rssitr = rssi;
-	printf("SET_SCANPARAMS: START=%d,STOP=%d,STEP=%d,TIME=%d,RSSI=%.1f\r\n",radioconfig.rxstartfreq,radioconfig.rxstopfreq,radioconfig.rxstep,radioconfig.rxinterval,radioconfig.rssitr);
-}
-
-void cli_scan(int argc, char **argv)
-{
-	int8_t err;
-	uint32_t enable = ciGetUnsigned(argv[1]);
-	printf("SCAN: ");
-	if(enable == 0) err = radio_rxscan(radioconfig.rxstartfreq,radioconfig.rxstopfreq,radioconfig.rxstep,radioconfig.rxinterval,0.0);
-	else err = radio_rxscan(radioconfig.rxstartfreq,radioconfig.rxstopfreq,radioconfig.rxstep,radioconfig.rxinterval,radioconfig.rssitr);
-	if(err == RADIO_OK)
-	{
-		//check result, on or off
-		if(enable == 0) 
-		{
-			rxled_off();
-			workmode = WORK_MODE_PACKET;
-			printf("STOP\r\n");
-		}
-		else 
-		{
-			rxled_on();
-			workmode = WORK_MODE_SCANNER;
-			printf("START\r\n");
-		}
-	}
-	else printerror(err);
-}
-
-void cli_getjamparams(int argc, char **argv)
-{
-	printf("GET_JAMPARAMS: START=%d,STOP=%d,STEP=%d,TIME=%d,MOD=%d\r\n",radioconfig.txstartfreq,radioconfig.txstopfreq,radioconfig.txstep,radioconfig.txinterval,radioconfig.txmodulation);
-}
-
-void cli_setjamparams(int argc, char **argv)
-{
-	uint32_t start = ciGetUnsigned(argv[1]);
-	uint32_t stop = ciGetUnsigned(argv[2]);
-	uint32_t step = ciGetUnsigned(argv[3]);
-	uint32_t time = ciGetUnsigned(argv[4]);
-	uint32_t mod = ciGetUnsigned(argv[5]);
-	check_param(mod,1,4);
-	check_param(time,1,100000);
-	if(stop < (start+step)) stop = start+step;
-	radioconfig.txstartfreq = start;
-	radioconfig.txstopfreq = stop;
-	radioconfig.txstep = step;
-	radioconfig.txinterval = time;
-	radioconfig.txmodulation = mod;
-	printf("SET_JAMPARAMS: START=%d,STOP=%d,STEP=%d,TIME=%d,MOD=%d\r\n",radioconfig.txstartfreq,radioconfig.txstopfreq,radioconfig.txstep,radioconfig.txinterval,radioconfig.txmodulation);
-}
-
-void cli_jam(int argc, char **argv)
-{
-	int8_t err;
-	uint32_t enable = ciGetUnsigned(argv[1]);
-	printf("JAM: ");
-	if(enable == 0) err = radio_txsweep(radioconfig.txstartfreq,radioconfig.txstopfreq,radioconfig.txstep,radioconfig.txinterval,0);
-	else err = radio_txsweep(radioconfig.txstartfreq,radioconfig.txstopfreq,radioconfig.txstep,radioconfig.txinterval,radioconfig.txmodulation);
-	if(err == RADIO_OK)
-	{
-		//check result, on or off
-		if(enable == 0) 
-		{
-			txled_off();
-			workmode = WORK_MODE_PACKET;
-			printf("STOP\r\n");
-		}
-		else 
-		{
-			txled_on();
-			workmode = WORK_MODE_JAMMER;
-			printf("START\r\n");
-		}
-	}
-	else printerror(err);
-}
-
+#if RFCHIP == 3029
 void cli_pan_readreg(int argc, char **argv)
 {
 	uint8_t page = ciGetUnsigned(argv[1]);
@@ -840,7 +639,7 @@ void cli_pan_dumpregs(int argc, char **argv)
 		printf("\r\n");
 	}
 }
-
+#endif
 int32_t check_param(int32_t param,const int32_t param_min,const int32_t param_max)
 {
 	if(param <= param_min) param = param_min;
@@ -848,5 +647,10 @@ int32_t check_param(int32_t param,const int32_t param_min,const int32_t param_ma
 	return param;
 }
 
-
+#if RFCHIP == 1121
+void cli_decryptfw(int argc, char **argv)
+{
+	printf("DECRYPT_FW: TODO\r\n");
+}
+#endif
 

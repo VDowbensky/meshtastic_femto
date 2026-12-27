@@ -38,4 +38,18 @@ uint8_t sx126x_spi_transfer(const void* context,uint8_t b)
 	return spi1_transfer(b);
 }
 
+void sx126x_rfsw_off(void)
+{
+	
+}
+
+void sx126x_rfsw_rx(void)
+{
+	
+}
+
+void sx126x_rfsw_tx(void)
+{
+	
+}
 /* --- EOF ------------------------------------------------------------------ */

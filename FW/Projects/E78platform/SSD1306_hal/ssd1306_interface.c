@@ -103,10 +103,11 @@ void SSD1306_WriteByte(uint8_t b)
 	SSD1306_spi_transfer(b);
 }
 
-void SSD1306_WriteCommand(bool cmd)
+void SSD1306_WriteCommand(uint8_t cmd)
 {
 	if(cmd) gpio_write(SSD1306_DC_PORT, SSD1306_DC_PIN,GPIO_LEVEL_HIGH);
 	else gpio_write(SSD1306_DC_PORT, SSD1306_DC_PIN,GPIO_LEVEL_LOW);
+	SSD1306_WR_Byte(cmd,true);
 }
 
 void SSD1306_Reset(void)
@@ -123,10 +124,10 @@ uint8_t SSD1306_spi_transfer(uint8_t b)
 	return spi_transfer(SSD1306_SSP,b);
 }
 
-void SSD1306_WR_Byte(uint8_t dat,uint8_t cmd)
+void SSD1306_WR_Byte(uint8_t dat,bool dc)
 {
-	if(cmd) SSD1306_WriteCommand(true);
-	else SSD1306_WriteCommand(false);
+	if(dc) gpio_write(SSD1306_DC_PORT, SSD1306_DC_PIN,GPIO_LEVEL_HIGH); //SSD1306_WriteCommand(true);
+	else gpio_write(SSD1306_DC_PORT, SSD1306_DC_PIN,GPIO_LEVEL_LOW); //SSD1306_WriteCommand(false);
 	SSD1306_Select();
 	SSD1306_WriteByte(dat);
 	SSD1306_Deselect();
@@ -134,6 +135,7 @@ void SSD1306_WR_Byte(uint8_t dat,uint8_t cmd)
 
 void SSD1306_WriteData(uint8_t *data,uint16_t len)
 {
+	
 	for(uint16_t i = 0; i < len; i++) SSD1306_WR_Byte(data[i],false);
 }
 

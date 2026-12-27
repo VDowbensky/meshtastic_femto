@@ -1,0 +1,102 @@
+T2F2C 000:006.890   SEGGER J-Link V8.80 Log File
+T2F2C 000:007.100   DLL Compiled: Oct 22 2025 11:56:02
+T2F2C 000:007.110   Logging started @ 2026-12-27 05:46
+T2F2C 000:007.118   Process: C:\Keil_v5\UV4\UV4.exe
+T2F2C 000:007.134 - 7.126ms 
+T2F2C 000:007.150 JLINK_SetWarnOutHandler(...)
+T2F2C 000:007.159 - 0.012ms 
+T2F2C 000:007.172 JLINK_OpenEx(...)
+T2F2C 000:013.664   Firmware: J-Link OB-STM32F072-128KB-CortexM compiled Sep 16 2026 13:37:57
+T2F2C 000:015.743   Firmware: J-Link OB-STM32F072-128KB-CortexM compiled Sep 16 2026 13:37:57
+T2F2C 000:015.998   Decompressing FW timestamp took 181 us
+T2F2C 000:035.237   Hardware: V1.00
+T2F2C 000:035.277   S/N: 671030619
+T2F2C 000:035.293   OEM: SEGGER
+T2F2C 000:035.306   Feature(s): GDB, FlashBP, FlashDL, JFlash, RDI
+T2F2C 000:037.471   Bootloader: (FW returned invalid version)
+T2F2C 000:038.869   USB speed mode: Full speed (12 MBit/s)
+T2F2C 000:039.702   TELNET listener socket opened on port 19021
+T2F2C 000:039.947   WEBSRV WEBSRV_Init(): Starting webserver thread(s)
+T2F2C 000:040.164   WEBSRV Webserver running on local port 19080
+T2F2C 000:040.345   Looking for J-Link GUI Server exe at: C:\Keil_v5\ARM\Segger\JLinkGUIServer.exe
+T2F2C 000:040.526   Looking for J-Link GUI Server exe at: C:\Program Files\SEGGER\JLink\JLinkGUIServer.exe
+T2F2C 000:040.595   Forking J-Link GUI Server: C:\Program Files\SEGGER\JLink\JLinkGUIServer.exe
+T2F2C 000:044.067   J-Link GUI Server info: "J-Link GUI server V8.80 "
+T2F2C 000:044.467 - 37.289ms returns "O.K."
+T2F2C 000:044.500 JLINK_GetEmuCaps()
+T2F2C 000:044.514 - 0.010ms returns 0xB8EA5A33
+T2F2C 000:044.530 JLINK_TIF_GetAvailable(...)
+T2F2C 000:045.095 - 0.564ms 
+T2F2C 000:045.123 JLINK_SetErrorOutHandler(...)
+T2F2C 000:045.133 - 0.010ms 
+T2F2C 000:045.169 JLINK_ExecCommand("ProjectFile = "D:\RF_projects\meshtastic_femto\FW\Projects\AT32platform\MDK_V5\JLinkSettings.ini"", ...). 
+T2F2C 000:063.075   Ref file found at: C:\Keil_v5\ARM\Segger\JLinkDevices.ref
+T2F2C 000:063.256   REF file references invalid XML file: C:\Program Files\SEGGER\JLink\JLinkDevices.xml
+T2F2C 000:066.002   Flash bank @ 0x08000000: SFL: Parsing sectorization info from ELF file
+T2F2C 000:066.036     FlashDevice.SectorInfo[0]: .SectorSize = 0x00000400, .SectorStartAddr = 0x00000000
+T2F2C 000:066.049   FlashBank @0x08000000: Sectorization info from SFL ELF file ignored because sectorization override from DLL / XML file is active.
+T2F2C 000:066.123   Flash bank @ 0x1FFFF800: SFL: Parsing sectorization info from ELF file
+T2F2C 000:066.138     FlashDevice.SectorInfo[0]: .SectorSize = 0x00000030, .SectorStartAddr = 0x00000000
+T2F2C 000:066.151   FlashBank @0x1FFFF800: Sectorization info from SFL ELF file ignored because sectorization override from DLL / XML file is active.
+T2F2C 000:066.185   Flash bank @ 0x08400000: SFL: Parsing sectorization info from ELF file
+T2F2C 000:066.199     FlashDevice.SectorInfo[0]: .SectorSize = 0x00001000, .SectorStartAddr = 0x00000000
+T2F2C 000:072.094   Device "AT32F413CBT7" selected.
+T2F2C 000:072.542 - 27.374ms returns 0x00
+T2F2C 000:078.126 JLINK_ExecCommand("Device = -AT32F413CBT7", ...). 
+T2F2C 000:078.934   Flash bank @ 0x08000000: SFL: Parsing sectorization info from ELF file
+T2F2C 000:078.960     FlashDevice.SectorInfo[0]: .SectorSize = 0x00000400, .SectorStartAddr = 0x00000000
+T2F2C 000:078.973   FlashBank @0x08000000: Sectorization info from SFL ELF file ignored because sectorization override from DLL / XML file is active.
+T2F2C 000:079.025   Flash bank @ 0x1FFFF800: SFL: Parsing sectorization info from ELF file
+T2F2C 000:079.038     FlashDevice.SectorInfo[0]: .SectorSize = 0x00000030, .SectorStartAddr = 0x00000000
+T2F2C 000:079.051   FlashBank @0x1FFFF800: Sectorization info from SFL ELF file ignored because sectorization override from DLL / XML file is active.
+T2F2C 000:079.077   Flash bank @ 0x08400000: SFL: Parsing sectorization info from ELF file
+T2F2C 000:079.091     FlashDevice.SectorInfo[0]: .SectorSize = 0x00001000, .SectorStartAddr = 0x00000000
+T2F2C 000:084.522   Device "AT32F413CBT7" selected.
+T2F2C 000:085.049 - 6.887ms returns 0x00
+T2F2C 000:085.071 JLINK_ExecCommand("DisableConnectionTimeout", ...). 
+T2F2C 000:085.099   ERROR: Unknown command
+T2F2C 000:085.112 - 0.028ms returns 0x01
+T2F2C 000:085.124 JLINK_GetHardwareVersion()
+T2F2C 000:085.133 - 0.009ms returns 10000
+T2F2C 000:085.144 JLINK_GetDLLVersion()
+T2F2C 000:085.152 - 0.008ms returns 88000
+T2F2C 000:085.166 JLINK_GetOEMString(...)
+T2F2C 000:085.181 JLINK_GetFirmwareString(...)
+T2F2C 000:085.190 - 0.011ms 
+T2F2C 000:096.435 JLINK_GetDLLVersion()
+T2F2C 000:096.460 - 0.025ms returns 88000
+T2F2C 000:096.471 JLINK_GetCompileDateTime()
+T2F2C 000:096.480 - 0.008ms 
+T2F2C 000:100.324 JLINK_GetFirmwareString(...)
+T2F2C 000:100.350 - 0.026ms 
+T2F2C 000:103.969 JLINK_GetHardwareVersion()
+T2F2C 000:103.987 - 0.017ms returns 10000
+T2F2C 000:107.632 JLINK_GetSN()
+T2F2C 000:107.651 - 0.018ms returns 671030619
+T2F2C 000:111.246 JLINK_GetOEMString(...)
+T2F2C 000:118.646 JLINK_TIF_Select(JLINKARM_TIF_SWD)
+T2F2C 000:120.208 - 1.570ms returns 0x00
+T2F2C 000:120.228 JLINK_HasError()
+T2F2C 000:120.246 JLINK_SetSpeed(5000)
+T2F2C 000:120.707 - 0.460ms 
+T2F2C 000:120.726 JLINK_GetId()
+T2F2C 000:124.836   InitTarget() start
+T2F2C 000:124.867    J-Link Script File: Executing InitTarget()
+T2F2C 000:239.001   Error: Failed to initialize DAP.
+T2F2C 000:239.064   
+  ***** Error: 
+T2F2C 000:239.087   J-Link script file function InitTarget() returned with error code -1
+T2F2C 000:246.012   InitTarget() end - Took 114ms
+T2F2C 000:253.720   Connect failed. Resetting via Reset pin and trying again.
+T2F2C 000:325.677   InitTarget() start
+T2F2C 000:325.740    J-Link Script File: Executing InitTarget()
+T2F2C 000:337.356   Error: Failed to initialize DAP.
+T2F2C 000:337.419   
+  ***** Error: 
+T2F2C 000:337.442   J-Link script file function InitTarget() returned with error code -1
+T2F2C 000:344.434   InitTarget() end - Took 11.6ms
+T2F2C 000:344.488 - 223.760ms returns 0x00000000
+T2F2C 002:180.902 JLINK_Close()
+T2F2C 002:195.130 - 14.226ms
+T2F2C 002:195.167   
+T2F2C 002:195.184   Closed

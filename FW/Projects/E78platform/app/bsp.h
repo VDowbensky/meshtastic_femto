@@ -14,6 +14,7 @@
 #include "lorac.h"
 #include "radio_proc.h"
 #include "gui.h"
+#include "aes_proc.h"
 
 #define HW_VERSION    2
 #define FW_VERSION		0
@@ -137,7 +138,7 @@
 void init_power_clk(void);
 void init_peripherals(void);
 void init_radio_specific(void);
-//void oled_test(void);
+void oled_test(void);
 void led_on(void);
 void led_off(void);
 void timing_irq_process(void);

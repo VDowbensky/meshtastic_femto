@@ -77,32 +77,7 @@ void bsp_timing_irq(void)
 {
 	usb_task();
 	millis++;
-	if(master)
-	{
-	 pkt_timecnt++;
-   if((pkt_timecnt >= inter_packet_delay) && (master == true))
-   {
-     pkt_timecnt = 0;
-     txpacketnumber++;
-     //if((txpacketnumber <= txpacketcount) || (contTX)) tx_needed = true;
-		 if(txpacketnumber <= txpacketcount) tx_request = true;
-     else
-     {
-       tx_request = false;
-       master = false;
-       printf("TX: DONE\r\n");
-     }
-   }
-	}
-	if(sweep)
-	{
-		sweepcnt--;
-		if(sweepcnt == 0) 
-		{
-			sweepcnt = sweeptime;
-			sweepflag = true;
-		}
-	}
+
 	adc_ticks--;
 	if(adc_ticks == VBAT_SAMPLE_TIME) gpio_bits_set(BATT_MEAS_GPIO_PORT,BATT_MEAS_PIN);
 	if(adc_ticks == 0)

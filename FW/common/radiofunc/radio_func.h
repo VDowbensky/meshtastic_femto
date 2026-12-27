@@ -4,9 +4,6 @@
 #include "bsp.h"
 #include "userdata_defs.h"
 
-#include "sx126x_proc.h"
-#include "sx126x_regs.h"
-#include "sx126x.h"
 
 
 //global defines

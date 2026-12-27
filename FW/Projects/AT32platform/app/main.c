@@ -152,13 +152,13 @@ int main(void)
 	SSD1306_Init();
 	SSD1306_Clear(0);
 #endif
-	printf("\r\nRF test board\r\n");
+	printf("\r\nMeshtastic femtonode\r\n");
 	printf("HW=%d,FW=%d.%d\r\n", HW_VERSION, FW_VERSION, FW_REVISION);
 	readconfig();
 	if(radioconfig.chip == 0xff) 
 	{
 		printf("Config missing. Init...\r\n");
-		if(radio_initconfig(1262,1) == RADIO_OK) 
+		if(radio_initconfig() == RADIO_OK) 
 		{
 			writeconfig();
 			printf("Init config OK.\r\n");
@@ -197,7 +197,7 @@ int main(void)
 		{
 			SecFlag = false;
 			display_status();
-			if(workmode == WORK_MODE_JAMMER) display_jam_freq(currfreq);
+			//if(workmode == WORK_MODE_JAMMER) display_jam_freq(currfreq);
 		}
 		if(MinFlag)
 		{
@@ -236,83 +236,7 @@ int main(void)
 				break;
 			}
 			
-			case 'B': //send burst
-			//case '@':
-			{
-				if(workmode == WORK_MODE_PACKET)
-				{
-					txpacketcount = radioconfig.pkt_count;
-					inter_packet_delay = radioconfig.txsendinterval;
-					//slave_id = 0xffffffff; //temp.
-					radio_startburst();
-				}
-				break;
-			}
 
-			case 'C': //scanner
-			{
-				int8_t err;
-				if(workmode == WORK_MODE_PACKET)
-				{
-					err = radio_rxscan(radioconfig.rxstartfreq,radioconfig.rxstopfreq,radioconfig.rxstep,radioconfig.rxinterval,radioconfig.rssitr);
-					if(err == RADIO_OK)
-					{
-						rxled_on();
-						workmode = WORK_MODE_SCANNER;
-						//printf("START\r\n");
-					}
-				}
-				break;
-			}
-			
-			case 'D': //jammer
-			{
-				int8_t err;
-				if(workmode == WORK_MODE_PACKET)
-				{
-					err = radio_txsweep(radioconfig.txstartfreq,radioconfig.txstopfreq,radioconfig.txstep,radioconfig.txinterval,radioconfig.txmodulation);
-					if(err == RADIO_OK)
-					{
-						txled_on();
-						workmode = WORK_MODE_JAMMER;
-						//printf("START\r\n");
-					}
-				}
-				break;
-			}
-			
-			case '*':
-			{
-				if(workmode == WORK_MODE_SCANNER)
-				{
-					err = radio_rxscan(radioconfig.rxstartfreq,radioconfig.rxstopfreq,radioconfig.rxstep,radioconfig.rxinterval,0.0);
-					if(err == RADIO_OK)
-					{
-						rxled_off();
-						workmode = WORK_MODE_PACKET;
-						//printf("STOP\r\n");
-					}
-				}
-				if(workmode == WORK_MODE_JAMMER)
-				{
-					err = radio_txsweep(radioconfig.txstartfreq,radioconfig.txstopfreq,radioconfig.txstep,radioconfig.txinterval,0);
-					if(err == RADIO_OK)
-					{
-						rxled_off();
-						workmode = WORK_MODE_PACKET;
-						//printf("STOP\r\n");
-					}
-				}
-				if(workmode == WORK_MODE_PACKET)	
-				{
-					if(master)
-					{
-						master = false;
-						tx_request = false;
-					}
-				}	
-				break;				
-			}
 			
 			default:
 			break;

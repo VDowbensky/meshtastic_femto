@@ -23,6 +23,7 @@
 #include "subghz.h"
 #include "radio_proc.h"
 #include "gui.h"
+#include "rng.h"
 
 #define HW_VERSION    1
 #define FW_VERSION		0

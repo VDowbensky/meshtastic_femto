@@ -37,8 +37,8 @@ void init_power_clk(void)
 void init_peripherals(void)
 {
 	mygpio_init();
-	rtc_init();
 	myadc_init();
+	lorac_init();
 	RETARGET_SerialInit();
 	beeper_init();
 	rng_init();
@@ -57,31 +57,31 @@ void init_radio_specific(void)
 //	radio_init();
 }
 
-//void oled_test(void)
-//{
-//	delay_ms(1000);
-//	TEST_MainPage();         //主界面显示测试
-//	SSD1306_Clear(0); 
-//	Test_Color();            //刷屏测试
-//	SSD1306_Clear(0); 
-//	Test_Rectangular();      //矩形绘制测试
-//	SSD1306_Clear(0); 
-//	Test_Circle();           //圆形绘制测试
-//	SSD1306_Clear(0); 
-//	Test_Triangle();         //三角形绘制测试
-//	SSD1306_Clear(0);  
-//	TEST_English();          //英文显示测试
-//	SSD1306_Clear(0); 
-//	TEST_Number_Character(); //数字和符号显示测试
-//	SSD1306_Clear(0); 
-//	TEST_BMP();              //BMP单色图片显示测试
-//	SSD1306_Clear(0); 
-//	TEST_Menu1();            //菜单1显示测试
-//	SSD1306_Clear(0); 
-//	TEST_Menu2();            //菜单2显示测试
-//	SSD1306_Clear(0); 
-//	printf("LCD test done.\r\n");
-//}
+void oled_test(void)
+{
+	delay_ms(1000);
+	TEST_MainPage();         //主界面显示测试
+	SSD1306_Clear(0); 
+	Test_Color();            //刷屏测试
+	SSD1306_Clear(0); 
+	Test_Rectangular();      //矩形绘制测试
+	SSD1306_Clear(0); 
+	Test_Circle();           //圆形绘制测试
+	SSD1306_Clear(0); 
+	Test_Triangle();         //三角形绘制测试
+	SSD1306_Clear(0);  
+	TEST_English();          //英文显示测试
+	SSD1306_Clear(0); 
+	TEST_Number_Character(); //数字和符号显示测试
+	SSD1306_Clear(0); 
+	TEST_BMP();              //BMP单色图片显示测试
+	SSD1306_Clear(0); 
+	TEST_Menu1();            //菜单1显示测试
+	SSD1306_Clear(0); 
+	TEST_Menu2();            //菜单2显示测试
+	SSD1306_Clear(0); 
+	printf("LCD test done.\r\n");
+}
 
 void led_on(void)
 {

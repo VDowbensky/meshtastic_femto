@@ -10,14 +10,14 @@
       <TargetName>asr6601</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
+      <pCCUsed>6230000::V6.23::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
           <Device>ARMCM4</Device>
           <Vendor>ARM</Vendor>
-          <PackID>ARM.CMSIS.5.9.0</PackID>
-          <PackURL>http://www.keil.com/pack/</PackURL>
+          <PackID>ARM.Cortex_DFP.1.1.0</PackID>
+          <PackURL>https://www.keil.com/pack/</PackURL>
           <Cpu>IRAM(0x20000000,0x00020000) IROM(0x00000000,0x00040000) CPUTYPE("Cortex-M4") FPU2 CLOCK(12000000) ESEL ELITTLE</Cpu>
           <FlashUtilSpec></FlashUtilSpec>
           <StartupFile></StartupFile>
@@ -33,7 +33,7 @@
           <SLE66CMisc></SLE66CMisc>
           <SLE66AMisc></SLE66AMisc>
           <SLE66LinkerMisc></SLE66LinkerMisc>
-          <SFDFile>D:\MCU\ASR6601\Ra-08\tremo_testFW\TREMO.SFR</SFDFile>
+          <SFDFile>D:\RF_projects\meshtastic_femto\FW\MCUs\ASR6601\chip\TREMO.SFR</SFDFile>
           <bCustSvd>1</bCustSvd>
           <UseEnv>0</UseEnv>
           <BinPath></BinPath>
@@ -338,9 +338,9 @@
             <v6Rtti>0</v6Rtti>
             <VariousControls>
               <MiscControls></MiscControls>
-              <Define>CONFIG_LORA_USE_TCXO</Define>
+              <Define>CONFIG_LORA_USE_TCXO,OLED_ENABLED</Define>
               <Undefine></Undefine>
-              <IncludePath>..\app;..\..\..\common\cli;..\periph;..\..\..\common\radiofunc;..\..\..\common\radioproc;..\..\..\common\radiodriver\sx126x;..\..\..\common\SSD1306;..\..\..\common\micromenu;..\..\..\common\mesh;..\SSD1306_hal;..\..\..\MCUs\ASR6601\chip;..\..\..\MCUs\ASR6601\lib\inc;..\..\..\MCUs\ASR6601\AES</IncludePath>
+              <IncludePath>..\app;..\..\..\common\cli;..\periph;..\..\..\common\radiofunc;..\..\..\common\radioproc;..\..\..\common\radiodriver\sx126x;..\..\..\common\SSD1306;..\..\..\common\micromenu;..\..\..\common\mesh;..\..\..\MCUs\ASR6601\chip;..\..\..\MCUs\ASR6601\lib\inc;..\..\..\MCUs\ASR6601\AES;..\OLED;..\AES</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -569,11 +569,6 @@
               <FileType>1</FileType>
               <FilePath>..\periph\rng.c</FilePath>
             </File>
-            <File>
-              <FileName>aes.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\periph\aes.c</FilePath>
-            </File>
           </Files>
         </Group>
         <Group>
@@ -600,19 +595,29 @@
           <GroupName>SSD1306</GroupName>
           <Files>
             <File>
+              <FileName>fonts.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\OLED\fonts.c</FilePath>
+            </File>
+            <File>
               <FileName>gui.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\common\SSD1306\gui.c</FilePath>
+              <FilePath>..\OLED\gui.c</FilePath>
             </File>
             <File>
               <FileName>ssd1306.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\..\..\common\SSD1306\ssd1306.c</FilePath>
+              <FilePath>..\OLED\ssd1306.c</FilePath>
             </File>
             <File>
               <FileName>ssd1306_interface.c</FileName>
               <FileType>1</FileType>
-              <FilePath>..\SSD1306_hal\ssd1306_interface.c</FilePath>
+              <FilePath>..\OLED\ssd1306_interface.c</FilePath>
+            </File>
+            <File>
+              <FileName>test.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\OLED\test.c</FilePath>
             </File>
           </Files>
         </Group>
@@ -753,6 +758,21 @@
               <FileName>sx126x_lr_fhss.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\..\common\radiodriver\sx126x\sx126x_lr_fhss.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>AES</GroupName>
+          <Files>
+            <File>
+              <FileName>aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\AES\aes.c</FilePath>
+            </File>
+            <File>
+              <FileName>aes_proc.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\AES\aes_proc.c</FilePath>
             </File>
           </Files>
         </Group>

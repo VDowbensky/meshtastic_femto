@@ -13,19 +13,15 @@ static uint16_t fac_ms = 0;
  */
 void delay_init(void)
 {
-    uint32_t reload;
-    uint32_t tick_rate = 1000;
+	uint32_t reload;
+	uint32_t tick_rate = 1000;
 
-    uint32_t clk_freq = rcc_get_clk_freq(RCC_HCLK);
-    if (clk_freq < 1000000)
-        return;
-
-    fac_us = clk_freq / 1000000;
-    reload = clk_freq / tick_rate;
-
-    fac_ms = 1000 / tick_rate;
-
-    SysTick_Config(reload);
+	uint32_t clk_freq = rcc_get_clk_freq(RCC_HCLK);
+	if (clk_freq < 1000000) return;
+	fac_us = clk_freq / 1000000;
+	reload = clk_freq / tick_rate;
+	fac_ms = 1000 / tick_rate;
+	SysTick_Config(reload);
 }
 
 /**
@@ -35,29 +31,24 @@ void delay_init(void)
  */
 void delay_us(uint32_t nus)
 {
-    uint32_t ticks;
-    uint32_t tpre, tnow, tcnt = 0;
-    uint32_t reload = SysTick->LOAD;
+	uint32_t ticks;
+	uint32_t tpre, tnow, tcnt = 0;
+	uint32_t reload = SysTick->LOAD;
 
-    if (!fac_us)
-        return;
-
-    ticks = nus * fac_us;
-    tpre  = SysTick->VAL;
-    while (1) {
-        tnow = SysTick->VAL;
-        if (tnow != tpre) {
-            if (tnow < tpre)
-                tcnt += tpre - tnow;
-            else
-                tcnt += reload - tnow + tpre;
-
-            tpre = tnow;
-
-            if (tcnt >= ticks)
-                break;
-        }
-    };
+	if (!fac_us) return;
+	ticks = nus * fac_us;
+	tpre  = SysTick->VAL;
+	while (1) 
+	{
+		tnow = SysTick->VAL;
+		if (tnow != tpre) 
+		{
+			if (tnow < tpre) tcnt += tpre - tnow;
+			else tcnt += reload - tnow + tpre;
+			tpre = tnow;
+			if (tcnt >= ticks) break;
+		}
+	}
 }
 
 /**
@@ -67,5 +58,5 @@ void delay_us(uint32_t nus)
  */
 void delay_ms(uint32_t nms)
 {
-    delay_us((uint32_t)(nms * 1000));
+	delay_us((uint32_t)(nms * 1000));
 }

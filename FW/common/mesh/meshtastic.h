@@ -6,7 +6,7 @@
 #include "meshtastic_pb.h"
 #include "meshtastic_crypto.h"
 #include "meshtastic_packet.h"
-#include "rng.h"
+//#include "rng.h"
 #include "mesh_types.h"
 
 //Layer 0: LoRa Radio

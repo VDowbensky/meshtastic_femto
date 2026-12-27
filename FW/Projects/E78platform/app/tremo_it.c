@@ -117,3 +117,7 @@ void PWR_IRQHandler()
 {
 }*/
 
+void LORA_IRQHandler(void)
+{
+	SX126X_irq_handler();
+}

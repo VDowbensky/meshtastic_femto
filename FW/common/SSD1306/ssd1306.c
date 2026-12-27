@@ -89,25 +89,54 @@ void SSD1306_Set_Pos(uint8_t x, uint8_t y)
 	SSD1306_WriteCommand(((x+2)&0x0f)); 
 }
 
+//static const uint8_t init[] =
+//{
+//	0xAE,       // Display OFF
+//	0xD5, 0x80, // Clock
+//	0xA8, 0x3F, // Multiplex
+//	0xD3, 0x00, // Offset
+//	0x40,       // Start line
+//	0x8D, 0x14, // Charge pump
+//	0x20, 0x00, // Horizontal addressing
+//	0xA1,       // Segment remap
+//	0xC8,       // COM scan direction
+//	0xDA, 0x12, // COM pins
+//	0x81, 0xCF, // Contrast
+//	0xD9, 0xF1, // Precharge
+//	0xDB, 0x40, // VCOMH
+//	0xA4,       // Resume RAM
+//	0xA6,       // Normal display
+//	0x2E,       // Stop scroll
+//	0xAF        // Display ON
+//};
+
 static const uint8_t init[] =
 {
-	0xAE,       // Display OFF
-	0xD5, 0x80, // Clock
-	0xA8, 0x3F, // Multiplex
-	0xD3, 0x00, // Offset
-	0x40,       // Start line
-	0x8D, 0x14, // Charge pump
-	0x20, 0x00, // Horizontal addressing
-	0xA1,       // Segment remap
-	0xC8,       // COM scan direction
-	0xDA, 0x12, // COM pins
-	0x81, 0xCF, // Contrast
-	0xD9, 0xF1, // Precharge
-	0xDB, 0x40, // VCOMH
-	0xA4,       // Resume RAM
-	0xA6,       // Normal display
-	0x2E,       // Stop scroll
-	0xAF        // Display ON
+	0xAE, /*display off*/
+	0x00, /*set lower column address*/
+	0x10, /*set higher column address*/
+	0x40, /*set display start line*/ 
+	0xB0, /*set page address*/
+	0x81, /*contract control*/ 
+	0xff, /*128*/
+	0xA1, /*set segment remap*/ 
+	0xA6, /*normal / reverse*/
+	0xA8, /*multiplex ratio*/ 
+	0x3F, /*duty = 1/64*/
+	0xC8, /*Com scan direction*/
+	0xD3, /*set display offset*/ 
+	0x00,
+	0xD5, /*set osc division*/ 
+	0x80,
+	0xD9, /*set pre-charge period*/ 
+	0XF1,
+	0xDA, /*set COM pins*/ 
+	0x12,
+	0xDB, /*set vcomh*/ 
+	0x30,
+	0x8D, /*set charge pump disable*/ 
+	0x14,
+	0xAF, /*display ON*/
 };
 
 void SSD1306_Init(void)

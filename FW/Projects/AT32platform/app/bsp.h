@@ -57,6 +57,7 @@ extern volatile bool MinFlag;
 extern volatile bool usb_flag;
 extern volatile bool display_active;
 extern volatile uint32_t display_cnt;
+extern volatile uint32_t millis;
 
 #define led_on rxled_on
 #define led_off rxled_off

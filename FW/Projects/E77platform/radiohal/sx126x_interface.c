@@ -36,7 +36,7 @@ uint8_t sx126x_spi_transfer(const void* context,uint8_t b)
 
 void sx126x_rfsw_tx(void)
 {
-  sx126x_rfsw_tx();
+  subghz_rfsw_tx();
 }
 
 void sx126x_rfsw_rx(void)

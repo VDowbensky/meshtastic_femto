@@ -3,6 +3,7 @@
 
 #include <stdio.h>
 #include <string.h>
+#include <stdlib.h>
 #include "tremo_system.h"
 #include "tremo_rcc.h"
 #include "tremo_flash.h"
@@ -15,6 +16,7 @@
 #include "radio_proc.h"
 #include "gui.h"
 #include "aes_proc.h"
+#include "rng.h"
 
 #define HW_VERSION    2
 #define FW_VERSION		0
@@ -36,9 +38,9 @@
 
 //Keys
 #define K_UP_PORT						GPIOA
-#define K_UP_PIN						GPIO_PIN_9
+#define K_UP_PIN						GPIO_PIN_4
 #define K_DOWN_PORT					GPIOA
-#define K_DOWN_PIN					GPIO_PIN_4
+#define K_DOWN_PIN					GPIO_PIN_9
 #define K_ENTER_PORT				GPIOA
 #define K_ENTER_PIN					GPIO_PIN_5
 

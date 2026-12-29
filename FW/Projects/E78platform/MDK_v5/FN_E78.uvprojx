@@ -10,7 +10,7 @@
       <TargetName>asr6601</TargetName>
       <ToolsetNumber>0x4</ToolsetNumber>
       <ToolsetName>ARM-ADS</ToolsetName>
-      <pCCUsed>6230000::V6.23::ARMCLANG</pCCUsed>
+      <pCCUsed>6240000::V6.24::ARMCLANG</pCCUsed>
       <uAC6>1</uAC6>
       <TargetOption>
         <TargetCommonOption>
@@ -340,7 +340,7 @@
               <MiscControls></MiscControls>
               <Define>CONFIG_LORA_USE_TCXO,OLED_ENABLED</Define>
               <Undefine></Undefine>
-              <IncludePath>..\app;..\..\..\common\cli;..\periph;..\..\..\common\radiofunc;..\..\..\common\radioproc;..\..\..\common\radiodriver\sx126x;..\..\..\common\SSD1306;..\..\..\common\micromenu;..\..\..\common\mesh;..\..\..\MCUs\ASR6601\chip;..\..\..\MCUs\ASR6601\lib\inc;..\..\..\MCUs\ASR6601\AES;..\OLED;..\AES</IncludePath>
+              <IncludePath>..\app;..\..\..\common\cli;..\periph;..\..\..\common\radiofunc;..\..\..\common\radioproc;..\..\..\common\radiodriver\sx126x;..\..\..\common\SSD1306;..\..\..\common\micromenu;..\..\..\common\mesh;..\..\..\MCUs\ASR6601\chip;..\..\..\MCUs\ASR6601\lib\inc;..\..\..\MCUs\ASR6601\AES;..\OLED;..\AES;..\radio_hal;..\..\..\common\AES</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -765,14 +765,14 @@
           <GroupName>AES</GroupName>
           <Files>
             <File>
-              <FileName>aes.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\AES\aes.c</FilePath>
-            </File>
-            <File>
               <FileName>aes_proc.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\AES\aes_proc.c</FilePath>
+            </File>
+            <File>
+              <FileName>tiny_aes.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\..\..\common\AES\tiny_aes.c</FilePath>
             </File>
           </Files>
         </Group>

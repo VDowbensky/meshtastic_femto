@@ -53,6 +53,12 @@ void cli_storeconfig(int argc, char **argv);
 
 void cli_dumpregs(int argc, char **argv);
 
+//Meshtastic specific
+void cli_sendtext(int argc, char **argv);
+void cli_senduserinfo(int argc, char **argv);
+void cli_sendposition(int argc, char **argv);
+void cli_sendtelemetrics(int argc, char **argv);
+
 
 
 
@@ -120,6 +126,12 @@ CommandEntry_t commands[] =
 		COMMAND_ENTRY("GET_CHIP", "", cli_getchip, ""),
 		COMMAND_ENTRY("RADIO_INIT", "", cli_radioinit, ""),
 		COMMAND_ENTRY("SET_OPMODE", "w", cli_setopmode, ""),
+		
+		//Meshtastic specific
+		COMMAND_ENTRY("SEND_TEXT", "wb", cli_sendtext, ""),
+		COMMAND_ENTRY("SEND_USER", "w", cli_senduserinfo, ""),
+		COMMAND_ENTRY("SEND_POS", "w", cli_sendposition, ""),
+		COMMAND_ENTRY("SEND_TM", "",cli_sendtelemetrics, ""),
 		
 		COMMAND_ENTRY(NULL, NULL, NULL, NULL)
   };
@@ -647,6 +659,34 @@ int32_t check_param(int32_t param,const int32_t param_min,const int32_t param_ma
 	return param;
 }
 
+//Meshtastic specific
+void cli_sendtext(int argc, char **argv)
+{
+	char buf[240];
+	uint32_t dest = ciGetUnsigned(argv[1]);
+	strcpy(buf,argv[2]);
+	sendTextMessage(dest,buf);
+	printf("SEND_TEXT: OK\r\n");
+}
+
+void cli_senduserinfo(int argc, char **argv)
+{
+	uint32_t dest = ciGetUnsigned(argv[1]);
+	sendUserInfo(dest);
+	printf("SEND_USER: OK\r\n");
+}
+
+void cli_sendposition(int argc, char **argv)
+{
+	uint32_t dest = ciGetUnsigned(argv[1]);
+	sendPosition(dest);
+	printf("SEND_POS: OK\r\n");
+}
+
+void cli_sendtelemetrics(int argc, char **argv)
+{
+	printf("SEND_TM: TODO\r\n");
+}
 #if RFCHIP == 1121
 void cli_decryptfw(int argc, char **argv)
 {

@@ -94,7 +94,9 @@ void NMI_Handler(void)
 void HardFault_Handler(void)
 {
   /* add user code begin HardFault_IRQ 0 */
-
+	printf("Hard Fault!\r\n");
+	delay_ms(10);
+	NVIC_SystemReset();
   /* add user code end HardFault_IRQ 0 */
   /* go to infinite loop when hard fault exception occurs */
   while (1)

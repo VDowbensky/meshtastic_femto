@@ -2,9 +2,9 @@
 #define _BSP_H_
 
 //#define RFCHIP 1276
-//#define RFCHIP 1262
+#define RFCHIP 1262
 //#define RFCHIP 1280
-#define RFCHIP 1121
+//#define RFCHIP 1121
 //#define RFCHIP 2021
 //#define RFCHIP 3029
 

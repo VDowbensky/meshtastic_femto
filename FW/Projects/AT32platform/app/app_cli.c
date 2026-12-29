@@ -131,7 +131,7 @@ CommandEntry_t commands[] =
 		COMMAND_ENTRY("SEND_TEXT", "wb", cli_sendtext, ""),
 		COMMAND_ENTRY("SEND_USER", "w", cli_senduserinfo, ""),
 		COMMAND_ENTRY("SEND_POS", "w", cli_sendposition, ""),
-		COMMAND_ENTRY("SEND_TM", "",cli_sendtelemetrics, ""),
+		COMMAND_ENTRY("SEND_TM", "w",cli_sendtelemetrics, ""),
 		
 		COMMAND_ENTRY(NULL, NULL, NULL, NULL)
   };

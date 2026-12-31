@@ -51,8 +51,8 @@ MeshUserInfo_t myInfo =
 
 MeshPosition_t myPosition = 
 {
-	.altitude = 1488,
-	.altitude_hae = 1488,
+	.altitude = 2027,
+	.altitude_hae = 2027,
 	.latitude_i = 492346500,
 	.longitude_i = 284817028,
 	.precision_bits = 10,
@@ -67,10 +67,6 @@ MeshDeviceMetrics_t myDeviceMetrics =
 	.uptime_seconds = 0,
 	.voltage = 5.00,
 };
-
-MeshTelemetry_t myTelemetry;
-
-
 
 void decode_meshtastic_packet(void)
 {
@@ -93,11 +89,9 @@ void decode_meshtastic_packet(void)
 	else //try decrypt by channel key and decode again
 	{
 		//PKI decrypt first, then channel decrypt. If not decrypted - route 
-		//decrypted = meshDecrypt(&CryptoKey,rx_packet.from,rx_packet.id,rx_packet.payload,rx_packet.payload_len);
 		decrypted = meshDecrypt(&CryptoKey,rx_packet.from,rx_packet.id,payload_buf,rx_packet.payload_len);
 		if(decrypted)
 		{
-			//decoded = meshDecodeData(rx_packet.payload,rx_packet.payload_len,&MeshData);
 			decoded = meshDecodeData(payload_buf,rx_packet.payload_len,&MeshData);
 			if(decoded) meshtastic_decode_portnums();
 		}

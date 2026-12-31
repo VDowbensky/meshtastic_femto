@@ -472,11 +472,11 @@ void cli_initconfig(int argc, char **argv)
 void cli_storeconfig(int argc, char **argv)
 {
 	printf("STORE_CONFIG: ");
-	//int32_t err = writeconfig();
-	//if(err == RADIO_OK) 
+	int32_t err = writeconfig();
+	if(err == RADIO_OK) 
 	printf("OK\r\n");
-	//else 
-	//printerror((int8_t)err); 
+	else 
+	printerror((int8_t)err); 
 }
 
 void cli_getstats(int argc, char **argv)

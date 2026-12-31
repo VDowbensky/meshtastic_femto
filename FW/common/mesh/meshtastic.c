@@ -36,9 +36,9 @@ static const MeshCryptoKey_t DefaultKey =
 
 MeshUserInfo_t myInfo =
 {
-	.id = "!deadbeef",
-	.long_name = "Femtonode_E77",
-	.short_name = "BEEF",
+	.id = "!f00dcafe",
+	.long_name = "Femtonode",
+	.short_name = "CAFE",
 	.hw_model = 255,
 	.public_key = {0},
 	.public_key_len = 0,
@@ -51,12 +51,12 @@ MeshUserInfo_t myInfo =
 
 MeshPosition_t myPosition = 
 {
-	.altitude = 1111,
-	.altitude_hae = 1111,
-	.latitude_i = 490234583,
-	.longitude_i = 284813028,
+	.altitude = 1488,
+	.altitude_hae = 1488,
+	.latitude_i = 492346500,
+	.longitude_i = 284817028,
 	.precision_bits = 10,
-	.time = 1797509541,
+	.time = 1798802541,
 };
 
 MeshDeviceMetrics_t myDeviceMetrics = 

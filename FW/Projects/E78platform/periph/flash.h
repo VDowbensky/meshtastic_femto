@@ -10,7 +10,7 @@
 #define MAGIC_NUMBER		0x57575757
 
 void readconfig(void);
-void writeconfig(void);
+int32_t writeconfig(void);
 
 
 #endif
